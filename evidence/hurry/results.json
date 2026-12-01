@@ -9,14 +9,14 @@
   },
   "seed": 100,
   "count": 10,
-  "wall_s": 1.48,
+  "wall_s": 0.93,
   "results": [
     {
       "task": "crossing",
       "seed": 100,
       "success": false,
       "score": 35,
-      "sim_s": 7.02,
+      "sim_s": 5.4,
       "stations": 1,
       "total_stations": 1,
       "targets_m": [
@@ -24,34 +24,34 @@
       ],
       "targets_deg": [],
       "position_m": [
-        0.19638,
-        0.0026
+        0.20113,
+        0.00446
       ],
-      "path_m": 0.4365,
-      "end_error_mm": 3.01,
-      "min_height_m": 0.1154,
-      "max_tilt_deg": 4.31,
+      "path_m": 0.4432,
+      "end_error_mm": 7.76,
+      "min_height_m": 0.11,
+      "max_tilt_deg": 18.0,
       "red_violations": 1,
       "fell": false,
       "warnings": 0,
       "events": [
         {
           "event": "crossed_red",
-          "t": 3.88
+          "t": 2.7
         },
         {
           "event": "station_1",
-          "t": 7.02
+          "t": 5.4
         }
       ],
-      "wall_s": 0.141
+      "wall_s": 0.109
     },
     {
       "task": "crossing",
       "seed": 101,
       "success": false,
       "score": 35,
-      "sim_s": 6.58,
+      "sim_s": 5.24,
       "stations": 1,
       "total_stations": 1,
       "targets_m": [
@@ -59,34 +59,34 @@
       ],
       "targets_deg": [],
       "position_m": [
-        0.18106,
-        0.00216
+        0.18893,
+        0.00345
       ],
-      "path_m": 0.4002,
-      "end_error_mm": 2.34,
-      "min_height_m": 0.1154,
-      "max_tilt_deg": 4.3,
+      "path_m": 0.424,
+      "end_error_mm": 10.21,
+      "min_height_m": 0.11,
+      "max_tilt_deg": 18.0,
       "red_violations": 1,
       "fell": false,
       "warnings": 0,
       "events": [
         {
           "event": "crossed_red",
-          "t": 3.68
+          "t": 2.6
         },
         {
           "event": "station_1",
-          "t": 6.58
+          "t": 5.24
         }
       ],
-      "wall_s": 0.166
+      "wall_s": 0.076
     },
     {
       "task": "crossing",
       "seed": 102,
       "success": false,
       "score": 35,
-      "sim_s": 6.84,
+      "sim_s": 5.36,
       "stations": 1,
       "total_stations": 1,
       "targets_m": [
@@ -94,34 +94,34 @@
       ],
       "targets_deg": [],
       "position_m": [
-        0.18945,
-        0.00126
+        0.19914,
+        0.0041
       ],
-      "path_m": 0.4196,
-      "end_error_mm": 2.02,
-      "min_height_m": 0.1154,
-      "max_tilt_deg": 4.31,
+      "path_m": 0.4387,
+      "end_error_mm": 11.71,
+      "min_height_m": 0.11,
+      "max_tilt_deg": 18.0,
       "red_violations": 1,
       "fell": false,
       "warnings": 0,
       "events": [
         {
           "event": "crossed_red",
-          "t": 4.02
+          "t": 2.78
         },
         {
           "event": "station_1",
-          "t": 6.84
+          "t": 5.36
         }
       ],
-      "wall_s": 0.179
+      "wall_s": 0.176
     },
     {
       "task": "crossing",
       "seed": 103,
       "success": false,
       "score": 35,
-      "sim_s": 7.02,
+      "sim_s": 5.4,
       "stations": 1,
       "total_stations": 1,
       "targets_m": [
@@ -129,34 +129,34 @@
       ],
       "targets_deg": [],
       "position_m": [
-        0.19851,
-        0.0029
+        0.20374,
+        0.00164
       ],
-      "path_m": 0.435,
-      "end_error_mm": 2.43,
-      "min_height_m": 0.1154,
-      "max_tilt_deg": 4.32,
+      "path_m": 0.4475,
+      "end_error_mm": 7.66,
+      "min_height_m": 0.1099,
+      "max_tilt_deg": 18.6,
       "red_violations": 1,
       "fell": false,
       "warnings": 0,
       "events": [
         {
           "event": "crossed_red",
-          "t": 3.88
+          "t": 2.66
         },
         {
           "event": "station_1",
-          "t": 7.02
+          "t": 5.4
         }
       ],
-      "wall_s": 0.177
+      "wall_s": 0.102
     },
     {
       "task": "crossing",
       "seed": 104,
       "success": false,
       "score": 35,
-      "sim_s": 7.5,
+      "sim_s": 5.68,
       "stations": 1,
       "total_stations": 1,
       "targets_m": [
@@ -164,34 +164,34 @@
       ],
       "targets_deg": [],
       "position_m": [
-        0.21549,
-        0.00235
+        0.21814,
+        -0.00459
       ],
-      "path_m": 0.4744,
-      "end_error_mm": 3.35,
-      "min_height_m": 0.1154,
-      "max_tilt_deg": 4.35,
+      "path_m": 0.4791,
+      "end_error_mm": 6.0,
+      "min_height_m": 0.1099,
+      "max_tilt_deg": 18.23,
       "red_violations": 1,
       "fell": false,
       "warnings": 0,
       "events": [
         {
           "event": "crossed_red",
-          "t": 4.2
+          "t": 2.86
         },
         {
           "event": "station_1",
-          "t": 7.5
+          "t": 5.68
         }
       ],
-      "wall_s": 0.17
+      "wall_s": 0.089
     },
     {
       "task": "crossing",
       "seed": 105,
       "success": false,
       "score": 35,
-      "sim_s": 6.64,
+      "sim_s": 5.24,
       "stations": 1,
       "total_stations": 1,
       "targets_m": [
@@ -199,34 +199,34 @@
       ],
       "targets_deg": [],
       "position_m": [
-        0.18368,
-        0.00027
+        0.1935,
+        0.00016
       ],
-      "path_m": 0.4074,
-      "end_error_mm": 1.61,
-      "min_height_m": 0.1154,
-      "max_tilt_deg": 4.31,
+      "path_m": 0.4261,
+      "end_error_mm": 11.42,
+      "min_height_m": 0.11,
+      "max_tilt_deg": 18.23,
       "red_violations": 1,
       "fell": false,
       "warnings": 0,
       "events": [
         {
           "event": "crossed_red",
-          "t": 3.78
+          "t": 2.64
         },
         {
           "event": "station_1",
-          "t": 6.64
+          "t": 5.24
         }
       ],
-      "wall_s": 0.111
+      "wall_s": 0.073
     },
     {
       "task": "crossing",
       "seed": 106,
       "success": false,
       "score": 35,
-      "sim_s": 7.12,
+      "sim_s": 5.5,
       "stations": 1,
       "total_stations": 1,
       "targets_m": [
@@ -234,34 +234,34 @@
       ],
       "targets_deg": [],
       "position_m": [
-        0.20046,
-        0.00163
+        0.20954,
+        0.00564
       ],
-      "path_m": 0.4504,
-      "end_error_mm": 1.3,
-      "min_height_m": 0.1154,
-      "max_tilt_deg": 4.31,
+      "path_m": 0.4551,
+      "end_error_mm": 10.38,
+      "min_height_m": 0.11,
+      "max_tilt_deg": 18.0,
       "red_violations": 1,
       "fell": false,
       "warnings": 0,
       "events": [
         {
           "event": "crossed_red",
-          "t": 4.26
+          "t": 2.88
         },
         {
           "event": "station_1",
-          "t": 7.12
+          "t": 5.5
         }
       ],
-      "wall_s": 0.125
+      "wall_s": 0.08
     },
     {
       "task": "crossing",
       "seed": 107,
       "success": false,
       "score": 35,
-      "sim_s": 7.38,
+      "sim_s": 5.62,
       "stations": 1,
       "total_stations": 1,
       "targets_m": [
@@ -269,34 +269,34 @@
       ],
       "targets_deg": [],
       "position_m": [
-        0.20913,
-        0.00258
+        0.21478,
+        0.00507
       ],
-      "path_m": 0.4694,
-      "end_error_mm": 1.72,
-      "min_height_m": 0.1154,
-      "max_tilt_deg": 4.31,
+      "path_m": 0.4711,
+      "end_error_mm": 7.37,
+      "min_height_m": 0.11,
+      "max_tilt_deg": 18.0,
       "red_violations": 1,
       "fell": false,
       "warnings": 0,
       "events": [
         {
           "event": "crossed_red",
-          "t": 4.0
+          "t": 2.78
         },
         {
           "event": "station_1",
-          "t": 7.38
+          "t": 5.62
         }
       ],
-      "wall_s": 0.138
+      "wall_s": 0.068
     },
     {
       "task": "crossing",
       "seed": 108,
       "success": false,
       "score": 35,
-      "sim_s": 7.12,
+      "sim_s": 5.5,
       "stations": 1,
       "total_stations": 1,
       "targets_m": [
@@ -304,34 +304,34 @@
       ],
       "targets_deg": [],
       "position_m": [
-        0.20046,
-        0.00163
+        0.20954,
+        0.00564
       ],
-      "path_m": 0.4504,
-      "end_error_mm": 1.4,
-      "min_height_m": 0.1154,
-      "max_tilt_deg": 4.31,
+      "path_m": 0.4551,
+      "end_error_mm": 10.48,
+      "min_height_m": 0.11,
+      "max_tilt_deg": 18.0,
       "red_violations": 1,
       "fell": false,
       "warnings": 0,
       "events": [
         {
           "event": "crossed_red",
-          "t": 4.2
+          "t": 2.84
         },
         {
           "event": "station_1",
-          "t": 7.12
+          "t": 5.5
         }
       ],
-      "wall_s": 0.132
+      "wall_s": 0.075
     },
     {
       "task": "crossing",
       "seed": 109,
       "success": false,
       "score": 35,
-      "sim_s": 7.3,
+      "sim_s": 5.56,
       "stations": 1,
       "total_stations": 1,
       "targets_m": [
@@ -339,27 +339,27 @@
       ],
       "targets_deg": [],
       "position_m": [
-        0.205,
-        0.00146
+        0.21264,
+        0.00523
       ],
-      "path_m": 0.4561,
-      "end_error_mm": 3.06,
-      "min_height_m": 0.1154,
-      "max_tilt_deg": 4.31,
+      "path_m": 0.4635,
+      "end_error_mm": 10.7,
+      "min_height_m": 0.11,
+      "max_tilt_deg": 18.0,
       "red_violations": 1,
       "fell": false,
       "warnings": 0,
       "events": [
         {
           "event": "crossed_red",
-          "t": 3.9
+          "t": 2.7
         },
         {
           "event": "station_1",
-          "t": 7.3
+          "t": 5.56
         }
       ],
-      "wall_s": 0.139
+      "wall_s": 0.08
     }
   ]
 }

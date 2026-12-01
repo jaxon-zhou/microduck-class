@@ -3,7 +3,7 @@
   "seed": 100,
   "success": true,
   "score": 100,
-  "sim_s": 10.62,
+  "sim_s": 9.46,
   "stations": 3,
   "total_stations": 3,
   "targets_m": [
@@ -13,29 +13,29 @@
   ],
   "targets_deg": [],
   "position_m": [
-    0.22765,
-    -0.00124
+    0.23284,
+    -0.01584
   ],
-  "path_m": 0.4996,
-  "end_error_mm": 1.2,
-  "min_height_m": 0.1154,
-  "max_tilt_deg": 4.0,
+  "path_m": 0.653,
+  "end_error_mm": 6.39,
+  "min_height_m": 0.1099,
+  "max_tilt_deg": 16.9,
   "red_violations": 0,
   "fell": false,
   "warnings": 0,
   "events": [
     {
       "event": "station_1",
-      "t": 3.8
+      "t": 3.48
     },
     {
       "event": "station_2",
-      "t": 7.28
+      "t": 6.3
     },
     {
       "event": "station_3",
-      "t": 10.62
+      "t": 9.46
     }
   ],
-  "wall_s": 19.108
+  "wall_s": 16.967
 }

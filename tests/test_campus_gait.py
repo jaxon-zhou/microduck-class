@@ -5,14 +5,14 @@ import unittest
 import mujoco as mj
 import numpy as np
 
-from course import CampusGait, build_model
+from course import Gait, build_model
 
 
 class CampusGaitTest(unittest.TestCase):
     def test_both_feet_take_turns_off_the_ground(self):
         model = build_model()
         data = mj.MjData(model)
-        gait = CampusGait(model)
+        gait = Gait(model)
         mj.mj_resetDataKeyframe(model, data, model.key("STAND").id)
         mj.mj_step(model, data, nstep=300)
 

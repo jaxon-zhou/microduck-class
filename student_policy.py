@@ -17,9 +17,15 @@ def act(obs, params):
     if obs.red:
         target = min(target, obs.line_x - 0.026)
     remaining = target - obs.x
-    if remaining <= params.stop_margin:
+    stop_margin = params.stop_margin
+    approach_distance = params.approach_distance
+    if obs.task == "relay":
+        # Leave room to settle between successive stops on the relay.
+        approach_distance += 0.010
+        stop_margin += 0.003
+    if remaining <= stop_margin:
         return 0.0, 0.0
-    if remaining < params.approach_distance:
+    if remaining < approach_distance:
         return params.approach_power, 0.0
     return 1.0, 0.0
 

@@ -142,13 +142,13 @@ class Mission:
 class Gait:
     """A bounded joint-target oscillator; the floating base moves through contact."""
 
-    frequency = 2.13354
-    stride = 0.19975
-    knee_bend = -0.3312
-    lift_exponent = 1
-    hip_bias = 0.01962
-    roll_amplitude = 0.02811
-    roll_phase = 0.90343
+    frequency = 1.85
+    stride = -0.14
+    knee_bend = 0.75
+    lift_exponent = 2  # zero slope at lift-off and touchdown
+    hip_bias = 0.05
+    roll_amplitude = 0.26
+    roll_phase = -1.57
 
     def __init__(self, model):
         self.base = model.key("STAND").ctrl.copy()
@@ -179,16 +179,7 @@ class Gait:
         self.phase += math.tau * self.frequency * DT
 
 
-class CampusGait(Gait):
-    """Flex the swing knee as the hip swings forward and the stance foot bears weight."""
-
-    frequency = 1.85
-    stride = -0.14
-    knee_bend = 0.75
-    lift_exponent = 2  # zero slope at lift-off and touchdown
-    hip_bias = 0.05
-    roll_amplitude = 0.26
-    roll_phase = -1.57
+CampusGait = Gait  # Compatible with earlier course notebooks.
 
 
 def run(
@@ -211,7 +202,7 @@ def run(
     mj.mj_forward(model, data)
     head = model.jnt_qposadr[model.joint("head_yaw").id]
     trunk = model.body("trunk_base").id
-    gait = CampusGait(model) if campus else Gait(model)
+    gait = Gait(model)
     xs = deque([float(data.qpos[0])], maxlen=11)
     speed = 0.0
     path = 0.0

@@ -1,2 +1,2 @@
 ﻿task,seed,success,score,sim_s,end_error_mm,red_violations,fell,warnings,wall_s
-crossing,100,False,35,7.02,3.01,1,False,0,15.049
+crossing,100,False,35,5.4,7.76,1,False,0,12.868
