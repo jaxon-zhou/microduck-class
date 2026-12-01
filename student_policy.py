@@ -22,3 +22,14 @@ def act(obs, params):
     if remaining < params.approach_distance:
         return params.approach_power, 0.0
     return 1.0, 0.0
+
+
+def campus_act(obs, params):
+    """Campus action: gait amplitude, head target, electronic receipt request."""
+    power, yaw = act(obs, params)
+    if obs.task == "welcome" and not obs.ready:
+        yaw = 0.0
+    if obs.task == "crossing" and obs.occupied and obs.x < obs.line_x:
+        if obs.x >= obs.line_x - 0.030:
+            power = 0.0
+    return power, yaw, obs.ready and power == 0

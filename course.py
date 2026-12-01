@@ -168,11 +168,22 @@ class Gait:
         self.phase += math.tau * 2.13354 * DT
 
 
-def run(model, task, seed, params=Parameters(), policy=act, recorder=None):
+def run(
+    model,
+    task,
+    seed,
+    params=Parameters(),
+    policy=act,
+    recorder=None,
+    mission=None,
+    data=None,
+):
     start = perf_counter()
-    mission = Mission(task, seed)
+    campus = mission is not None
+    mission = mission if campus else Mission(task, seed)
     model.geom("floor").friction[0] = mission.friction
-    data = mj.MjData(model)
+    if data is None:
+        data = mj.MjData(model)
     mj.mj_resetDataKeyframe(model, data, model.key("STAND").id)
     mj.mj_forward(model, data)
     head = model.jnt_qposadr[model.joint("head_yaw").id]
@@ -184,10 +195,15 @@ def run(model, task, seed, params=Parameters(), policy=act, recorder=None):
     minimum_height = float(data.qpos[2])
     max_tilt = 0.0
     obs = mission.observe(0, 0, 0, 0, float(data.qpos[head]))
-    for tick in range(round(LIMIT[task] / DT)):
+    for tick in range(round((60 if campus else LIMIT[task]) / DT)):
+        if campus:
+            mission.sync(model, data, obs.time)
         if recorder and tick % 2 == 0:
             recorder.frame(data, mission, obs)
-        gait.apply(data, policy(obs, params) if obs.time >= 0.6 else (0.0, 0.0))
+        command = policy(obs, params) if obs.time >= 0.6 else (0.0, 0.0)
+        if campus:
+            mission.confirm = len(command) == 3 and bool(command[2])
+        gait.apply(data, command[:2])
         mj.mj_step(model, data, nstep=10)
         x, y = map(float, data.qpos[:2])
         path += math.hypot(x - obs.x, y - obs.y)
@@ -205,7 +221,10 @@ def run(model, task, seed, params=Parameters(), policy=act, recorder=None):
     warnings = int(sum(data.warning.number))
     score = mission.points()
     success = score == 100 and not warnings
-    if recorder:
+    if recorder and campus:
+        mission.sync(model, data, obs.time)
+        recorder.finish(data, mission, obs, success)
+    elif recorder:
         recorder.frame(data, mission, obs)
     return dict(
         task=task,

@@ -1,0 +1,78 @@
+{
+  "task": "relay",
+  "seed": 109,
+  "success": true,
+  "score": 100,
+  "sim_s": 17.8,
+  "stations": 3,
+  "total_stations": 3,
+  "targets_m": [
+    0.13523385526604434,
+    0.24317744310946424,
+    0.35624082923778144
+  ],
+  "targets_deg": [],
+  "position_m": [
+    0.35709,
+    -0.00114
+  ],
+  "path_m": 0.7765,
+  "end_error_mm": 0.84,
+  "min_height_m": 0.1154,
+  "max_tilt_deg": 4.22,
+  "red_violations": 0,
+  "fell": false,
+  "warnings": 0,
+  "events": [
+    {
+      "event": "receipt_1",
+      "t": 6.24
+    },
+    {
+      "event": "receipt_2",
+      "t": 12.32
+    },
+    {
+      "event": "receipt_3",
+      "t": 17.8
+    }
+  ],
+  "wall_s": 0.304,
+  "receipts": [
+    {
+      "station": 1,
+      "t": 6.24,
+      "held_s": 1.4,
+      "required_s": 1.4,
+      "x_m": 0.13567445191756056,
+      "y_m": 0.00023737485040137364,
+      "speed_m_s": -2.921049135906628e-06,
+      "error": 0.0004405966515162174,
+      "error_unit": "m"
+    },
+    {
+      "station": 2,
+      "t": 12.32,
+      "held_s": 2.6,
+      "required_s": 2.6,
+      "x_m": 0.24297232429149093,
+      "y_m": -0.0020078858231174345,
+      "speed_m_s": 5.481339897625559e-05,
+      "error": 0.00020511881797330433,
+      "error_unit": "m"
+    },
+    {
+      "station": 3,
+      "t": 17.8,
+      "held_s": 1.8,
+      "required_s": 1.8,
+      "x_m": 0.35708552312649583,
+      "y_m": -0.0011384184476227524,
+      "speed_m_s": -5.7005493633299764e-05,
+      "error": 0.0008446938887143873,
+      "error_unit": "m"
+    }
+  ],
+  "occupied_violations": 0,
+  "profile": "campus"
+}

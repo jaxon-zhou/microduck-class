@@ -1,0 +1,54 @@
+{
+  "task": "crossing",
+  "seed": 101,
+  "success": true,
+  "score": 100,
+  "sim_s": 21.82,
+  "stations": 1,
+  "total_stations": 1,
+  "targets_m": [
+    0.27701592615118215
+  ],
+  "targets_deg": [],
+  "position_m": [
+    0.27763,
+    0.00195
+  ],
+  "path_m": 0.6143,
+  "end_error_mm": 0.62,
+  "min_height_m": 0.1154,
+  "max_tilt_deg": 4.33,
+  "red_violations": 0,
+  "fell": false,
+  "warnings": 0,
+  "events": [
+    {
+      "event": "yielded",
+      "t": 3.74
+    },
+    {
+      "event": "crossed_green",
+      "t": 14.74
+    },
+    {
+      "event": "receipt_1",
+      "t": 21.82
+    }
+  ],
+  "wall_s": 0.36,
+  "receipts": [
+    {
+      "station": 1,
+      "t": 21.82,
+      "held_s": 2.0,
+      "required_s": 2.0,
+      "x_m": 0.2776349590821642,
+      "y_m": 0.0019458858891022149,
+      "speed_m_s": -0.00010850104767284874,
+      "error": 0.000619032930982033,
+      "error_unit": "m"
+    }
+  ],
+  "occupied_violations": 0,
+  "profile": "campus"
+}

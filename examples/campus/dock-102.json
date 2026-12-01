@@ -1,0 +1,46 @@
+{
+  "task": "dock",
+  "seed": 102,
+  "success": true,
+  "score": 100,
+  "sim_s": 8.72,
+  "stations": 1,
+  "total_stations": 1,
+  "targets_m": [
+    0.18293961455364854
+  ],
+  "targets_deg": [],
+  "position_m": [
+    0.18307,
+    0.00183
+  ],
+  "path_m": 0.4066,
+  "end_error_mm": 0.13,
+  "min_height_m": 0.1154,
+  "max_tilt_deg": 4.3,
+  "red_violations": 0,
+  "fell": false,
+  "warnings": 0,
+  "events": [
+    {
+      "event": "receipt_1",
+      "t": 8.72
+    }
+  ],
+  "wall_s": 0.14,
+  "receipts": [
+    {
+      "station": 1,
+      "t": 8.72,
+      "held_s": 2.5,
+      "required_s": 2.5,
+      "x_m": 0.18306929083646473,
+      "y_m": 0.001825105594197137,
+      "speed_m_s": -0.0006691589434273948,
+      "error": 0.00012967628281618238,
+      "error_unit": "m"
+    }
+  ],
+  "occupied_violations": 0,
+  "profile": "campus"
+}
