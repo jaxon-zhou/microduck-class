@@ -3,7 +3,6 @@
 import math
 import random
 from collections import deque
-from dataclasses import dataclass
 from pathlib import Path
 from time import perf_counter
 
@@ -11,26 +10,12 @@ import mujoco as mj
 import numpy as np
 
 from student_policy import Parameters, act
+from .observations import Observation
 
 DT = 0.02  # student policy at 50 Hz, physics at 500 Hz
 TASKS = ("welcome", "dock", "crossing", "relay")
 LIMIT = dict(welcome=10, dock=15, crossing=23, relay=34)
-ROOT = Path(__file__).resolve().parent
-
-
-@dataclass(frozen=True)
-class Observation:
-    task: str
-    time: float
-    x: float
-    y: float
-    speed: float
-    head_yaw: float
-    target_angle: float
-    station_x: float
-    line_x: float
-    red: bool
-    station_number: int
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def build_model():

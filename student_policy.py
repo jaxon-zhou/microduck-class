@@ -2,6 +2,8 @@
 
 from dataclasses import dataclass
 
+from sim.observations import CampusObservation, Observation
+
 
 @dataclass(frozen=True)
 class Parameters:
@@ -10,7 +12,8 @@ class Parameters:
     approach_power: float = 0.80
 
 
-def act(obs, params):
+def act(obs: Observation, params: Parameters) -> tuple[float, float]:
+    """Return forward gait amplitude and target head yaw in radians."""
     if obs.task == "welcome":
         return 0.0, obs.target_angle
     target = obs.station_x
@@ -30,7 +33,7 @@ def act(obs, params):
     return 1.0, 0.0
 
 
-def campus_act(obs, params):
+def campus_act(obs: CampusObservation, params: Parameters) -> tuple[float, float, bool]:
     """Campus action: gait amplitude, head target, electronic receipt request."""
     power, yaw = act(obs, params)
     if obs.task == "welcome" and not obs.ready:

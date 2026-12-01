@@ -1,6 +1,6 @@
 # 本地场景来源
 
-课程入口为 `../evaluate.py`，通过 `../course.py` 加载 `scene_local.xml` 和 `robot_local.xml`。
+基础评测和校园演示分别由 `evaluate.py` 和 `campus.py` 启动，仿真代码在 `sim/` 中加载 `scene_local.xml` 和 `robot_local.xml`。
 
 基础场景来自 [MicroDuck 复刻工程的训练目录](https://github.com/fanhao375/microduck-replica/tree/967ba4c1718f61df0171a078f4a20fbc81c1a8e9/software/training/src/mjlab_microduck/robot/microduck)。原始场景和机器人 XML 分别保存在 `scene.xml`、`robot_allcollisions.xml`。训练目录的上游与许可说明见 `UPSTREAM.md`。
 

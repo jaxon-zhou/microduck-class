@@ -24,9 +24,9 @@
 
 ## 查阅原始记录
 
-- [40 局规则基线](evidence/reference/scores.csv) 与 [逐局事件时间](evidence/reference/results.json)
-- [礼让失败对照](evidence/hurry/scores.csv)、[赶时间录像](examples/hurry/crossing-100.mp4)、[礼让录像](examples/reference/crossing-100.mp4)
-- [全部 60 次参数组合与结果](evidence/search/results.json)、[选出的参数](evidence/search/params.json)、[留出局成绩](evidence/tuned/scores.csv)
-- [Q 学习训练记录](evidence/q-training/training.json)、[学到的 Q 表](evidence/q-training/table.json)、[留出局成绩](evidence/q-test/scores.csv)
+- [40 局规则基线](../evidence/reference/scores.csv) 与 [逐局事件时间](../evidence/reference/results.json)
+- [礼让失败对照](../evidence/hurry/scores.csv)、[赶时间录像](../examples/hurry/crossing-100.mp4)、[礼让录像](../examples/reference/crossing-100.mp4)
+- [全部 60 次参数组合与结果](../evidence/search/results.json)、[选出的参数](../evidence/search/params.json)、[留出局成绩](../evidence/tuned/scores.csv)
+- [Q 学习训练记录](../evidence/q-training/training.json)、[学到的 Q 表](../evidence/q-training/table.json)、[留出局成绩](../evidence/q-test/scores.csv)
 
 当前证据覆盖平地直道、小范围地面摩擦变化和站点变化。尺寸按桌面比例，定位、目标位置与信号为仿真观测。未验证人群避障、实际负载、外部摄像头定位、真实车道信号和实机投递。照片级感知或实机自主导航不能从这些录像推断。

@@ -85,7 +85,7 @@ $result | Select-Object success,score,red_violations,occupied_violations,fell,wa
 notepad student_policy.py
 ```
 
-找到 `campus_act`。它返回步态幅度、头部目标角和“请求确认”的布尔值。先做一个可解释的实验：把最后一行的第三个返回值临时改为 `False`，保存，再跑停靠任务。预测鸭子是否能到达、柜台会不会签收。用另一个文件夹保存结果。
+[仓库地图与学生接口](STRUCTURE.md)列出了每个观测的单位、动作返回值及训练命令。找到 `campus_act`。它返回步态幅度、头部目标角和“请求确认”的布尔值。先做一个可解释的实验：把最后一行的第三个返回值临时改为 `False`，保存，再跑停靠任务。预测鸭子是否能到达、柜台会不会签收。用另一个文件夹保存结果。
 
 ```powershell
 .\.venv\Scripts\python.exe campus.py --task dock --seed 100 --out runs/no-confirm

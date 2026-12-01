@@ -5,7 +5,7 @@ import unittest
 import mujoco as mj
 import numpy as np
 
-from course import Gait, build_model
+from sim.course import Gait, build_model
 
 
 class CampusGaitTest(unittest.TestCase):

@@ -9,7 +9,7 @@ from pathlib import Path
 from statistics import mean
 from time import perf_counter
 
-from course import TASKS, build_model, run
+from sim.course import TASKS, build_model, run
 from student_policy import Parameters, act
 
 
@@ -25,7 +25,7 @@ def dump(path, value):
 
 
 def recorded(model, task, seed, params, policy, folder):
-    from recording import Recording
+    from sim.recording import Recording
 
     stem = f"{task}-{seed}"
     with Recording(model, folder / (stem + ".mp4")) as rec:

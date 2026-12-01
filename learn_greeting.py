@@ -8,7 +8,7 @@ from time import perf_counter
 
 import numpy as np
 
-from course import build_model, run
+from sim.course import build_model, run
 
 ANGLES = np.array([-0.51, -0.415, -0.325, 0.325, 0.415, 0.51])
 
