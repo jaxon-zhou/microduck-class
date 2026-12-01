@@ -142,6 +142,14 @@ class Mission:
 class Gait:
     """A bounded joint-target oscillator; the floating base moves through contact."""
 
+    frequency = 2.13354
+    stride = 0.19975
+    knee_bend = -0.3312
+    lift_exponent = 1
+    hip_bias = 0.01962
+    roll_amplitude = 0.02811
+    roll_phase = 0.90343
+
     def __init__(self, model):
         self.base = model.key("STAND").ctrl.copy()
         self.power = self.phase = 0.0
@@ -159,13 +167,28 @@ class Gait:
             return
         a = self.phase
         for offset, side in ((0, 1), (9, -1)):
-            knee = -0.3312 * max(0, math.cos(a) * side)
-            hip = 0.19975 * math.sin(a) * side + 0.5 * knee + 0.01962
-            data.ctrl[offset + 1] += self.power * 0.02811 * math.sin(a + 0.90343)
+            swing = max(0, math.cos(a) * side)
+            knee = self.knee_bend * swing**self.lift_exponent
+            hip = self.stride * math.sin(a) * side + 0.5 * knee + self.hip_bias
+            data.ctrl[offset + 1] += self.power * self.roll_amplitude * math.sin(
+                a + self.roll_phase
+            )
             data.ctrl[offset + 2] += side * self.power * hip
             data.ctrl[offset + 3] += side * self.power * knee
             data.ctrl[offset + 4] += side * self.power * (knee - hip)
-        self.phase += math.tau * 2.13354 * DT
+        self.phase += math.tau * self.frequency * DT
+
+
+class CampusGait(Gait):
+    """Flex the swing knee as the hip swings forward and the stance foot bears weight."""
+
+    frequency = 1.85
+    stride = -0.14
+    knee_bend = 0.75
+    lift_exponent = 2  # zero slope at lift-off and touchdown
+    hip_bias = 0.05
+    roll_amplitude = 0.26
+    roll_phase = -1.57
 
 
 def run(
@@ -188,7 +211,7 @@ def run(
     mj.mj_forward(model, data)
     head = model.jnt_qposadr[model.joint("head_yaw").id]
     trunk = model.body("trunk_base").id
-    gait = Gait(model)
+    gait = CampusGait(model) if campus else Gait(model)
     xs = deque([float(data.qpos[0])], maxlen=11)
     speed = 0.0
     path = 0.0

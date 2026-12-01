@@ -3,7 +3,7 @@
   "seed": 103,
   "success": true,
   "score": 100,
-  "sim_s": 22.0,
+  "sim_s": 19.82,
   "stations": 1,
   "total_stations": 1,
   "targets_m": [
@@ -11,41 +11,41 @@
   ],
   "targets_deg": [],
   "position_m": [
-    0.30384,
-    0.00605
+    0.3138,
+    -0.00944
   ],
-  "path_m": 0.6671,
-  "end_error_mm": -0.09,
-  "min_height_m": 0.1154,
-  "max_tilt_deg": 4.32,
+  "path_m": 0.7444,
+  "end_error_mm": 9.87,
+  "min_height_m": 0.1099,
+  "max_tilt_deg": 17.5,
   "red_violations": 0,
   "fell": false,
   "warnings": 0,
   "events": [
     {
       "event": "yielded",
-      "t": 3.92
+      "t": 3.5
     },
     {
       "event": "crossed_green",
-      "t": 14.46
+      "t": 14.18
     },
     {
       "event": "receipt_1",
-      "t": 22.0
+      "t": 19.82
     }
   ],
-  "wall_s": 0.355,
+  "wall_s": 0.297,
   "receipts": [
     {
       "station": 1,
-      "t": 22.0,
+      "t": 19.82,
       "held_s": 2.0,
       "required_s": 2.0,
-      "x_m": 0.3038435154579078,
-      "y_m": 0.006047716108910403,
-      "speed_m_s": -5.736539991502143e-05,
-      "error": 8.694702894496142e-05,
+      "x_m": 0.31380217651053083,
+      "y_m": -0.009443994579909522,
+      "speed_m_s": -0.0001344390967036868,
+      "error": 0.009871714023678091,
       "error_unit": "m"
     }
   ],
