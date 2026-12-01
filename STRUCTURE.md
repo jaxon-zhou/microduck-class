@@ -55,6 +55,9 @@ python campus.py --task dock --seed 100 --out runs/after
 # 看窗口中的路口礼让。把 --viewer 换成 --video 可录制 MP4。
 python campus.py --task crossing --seed 100 --viewer --out runs/live
 
+# 课堂实时调试：P 暂停，方括号调下一轮停车距离，R 用同一场景再试。
+python campus_live.py --task crossing --seed 100 --out runs/classroom
+
 # 同一批基础路口：赶时间策略与礼让策略。
 python evaluate.py run --task crossing --policy hurry --seed 0 --count 5 --out runs/hurry
 python evaluate.py run --task crossing --seed 0 --count 5 --out runs/yield
@@ -72,7 +75,7 @@ python evaluate.py run --task welcome --policy qtable --table runs/q/table.json 
 
 | 位置 | 用途 |
 |---|---|
-| 根目录 | `campus.py` 启动校园任务；`evaluate.py` 运行基础练习、评测和搜索；`student_policy.py` 和 `learn_greeting.py` 是学生的策略与训练入口。 |
+| 根目录 | `campus.py` 启动校园任务，`campus_live.py` 打开可暂停、调参和重跑的课堂窗口。`evaluate.py` 运行基础练习、评测和搜索；`student_policy.py` 和 `learn_greeting.py` 是学生的策略与训练入口。 |
 | [sim/](sim/) | 仿真实现。`observations.py` 定义策略输入，`course.py` 管理步态、基础任务与物理循环，`campus_scene.py` 管理校园布局、行人和电子签收。两个录像模块分别服务基础版和校园版。 |
 | [model/](model/) 和 [model/assets/](model/assets/) | 本地运行使用 `scene_local.xml` 和 `robot_local.xml`；`assets/` 保存 STL 网格。原始 XML、来源说明和许可供对照。 |
 | [docs/](docs/) | [教师课程计划](docs/COURSE.md)、[基础练习任务卡](docs/TASKS.md)和[本地实验结果](docs/RESULTS.md)。校园版验收条件另见 [Instruction.md](Instruction.md)。 |

@@ -60,7 +60,7 @@ Start-Process .\runs\my-video\crossing-100.mp4
 .\.venv\Scripts\python.exe campus.py --task crossing --seed 100 --viewer --out runs/live
 ```
 
-暂停在路口观察：信号变绿时，橙衣行人可能还在斑马线上。继续看鸭子究竟何时越线。最后看材料柜的指示灯是否变绿，以及右侧记录中是否出现“取得回执 1”。黄色灯代表当前服务目标。
+观看路口录像时，可以暂停在绿灯刚亮的一帧，检查橙衣行人是否还在斑马线上。继续播放，观察鸭子何时越线、材料柜的指示灯何时变绿，以及右侧何时出现“取得回执 1”。黄色灯代表当前服务目标。
 
 ```powershell
 $result = Get-Content .\runs\my-video\crossing-100.json -Raw | ConvertFrom-Json
@@ -68,6 +68,35 @@ $result.events
 $result.receipts
 $result | Select-Object success,score,red_violations,occupied_violations,fell,warnings
 ```
+
+### 实时干预：暂停、调停车距离、重跑同一局
+
+完成第 3 步后，在仓库根目录运行下面的命令。第一轮自动开始，跑完会停在成绩画面，可以接着做第二轮。左上角显示仿真时间、灯色、斑马线占用、已取得的回执和分数。
+
+```powershell
+.\.venv\Scripts\python.exe campus_live.py --task crossing --seed 100 --out runs/classroom
+```
+
+点一下 3D 画面，用英文输入法操作。
+
+| 操作 | 观察什么 |
+|---|---|
+| 按 `P` 暂停，再按一次继续 | 仿真时间会停住。可以在绿灯亮起时检查 `Crossing` 是否仍显示 `occupied`。 |
+| 按 `[` 或 `]` | 每次把下一轮的提前停车距离减小或增大 2 mm，可调范围为 0～40 mm。`Stop margin` 是本轮设置，`next` 是待试值。 |
+| 按 `R` | 立刻从相同种子的起点重跑，并采用 `next`。想同时保留两份成绩时，等本轮结束再按。 |
+| 关闭窗口 | 退出课堂演示。加了 `--out` 时，终端会显示本次实验目录，每个已结束的轮次各有一份 JSON。 |
+
+**试一次单变量实验。** 先用默认的 4 mm 完成一轮，按八次 `]` 调到 20 mm，按 `R` 重跑。然后再调到 40 mm，看看“提前停车”到什么时候会影响签收。下表是当前步态、`crossing`、种子 100 的对照。误差正值表示越过目标中心，负值表示停在中心前方。
+
+| 提前停车距离 | 分数 | 回执 | 仿真时间 | 终点纵向误差 |
+|---:|---:|---:|---:|---:|
+| 4 mm | 100 | 1/1 | 19.94 s | +3.58 mm |
+| 20 mm | 100 | 1/1 | 19.52 s | −9.86 mm |
+| 40 mm | 30 | 0/1 | 60.00 s | −20.22 mm |
+
+40 mm 时，鸭子停在签收区前方，超过了允许的 12 mm 纵向误差。想核对每一轮发生了什么，可以展开 JSON 的 `events` 和 `receipts`。[实时窗口逐轮实测记录](examples/campus/live-crossing-100.json)
+
+可以把 `--task` 换成 `dock`、`relay` 或 `welcome`。停车距离适用于行走任务；迎新任务在原地转头。macOS 图形桌面使用 `./.venv/bin/mjpython campus_live.py --task crossing --seed 100 --out runs/classroom`。本次图形窗口复现在 Windows 上完成。
 
 ## 5. 四个任务分别练什么
 
