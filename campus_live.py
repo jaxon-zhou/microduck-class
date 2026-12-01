@@ -27,7 +27,9 @@ class WindowClosed(Exception):
 
 
 class ClassroomView:
-    def __init__(self, window, display_model, display_data, model, task, seed, keys):
+    def __init__(
+        self, window, display_model, display_data, model, task, seed, keys, center_x
+    ):
         self.window = window
         self.display_model = display_model
         self.display_data = display_data
@@ -35,8 +37,17 @@ class ClassroomView:
         self.task = task
         self.seed = seed
         self.keys = keys
+        self.center_x = center_x
         self.next_margin_mm = round(1000 * Parameters().stop_margin)
         self.trial = 0
+
+    def overview(self):
+        with self.window.lock():
+            cam = self.window.cam
+            cam.type = mj.mjtCamera.mjCAMERA_FREE
+            cam.fixedcamid = cam.trackbodyid = -1
+            cam.azimuth, cam.elevation, cam.distance = 228, -26, 0.72
+            cam.lookat[:] = (self.center_x, 0, 0.08)
 
     def begin(self):
         self.trial += 1
@@ -63,6 +74,9 @@ class ClassroomView:
                 break
             if key == glfw.KEY_R:
                 restart = True
+            elif key == glfw.KEY_HOME:
+                self.overview()
+                changed = True
             elif key == glfw.KEY_P and allow_pause:
                 now = monotonic()
                 if self.paused_at is None:
@@ -74,6 +88,8 @@ class ClassroomView:
             elif key in (glfw.KEY_LEFT_BRACKET, glfw.KEY_RIGHT_BRACKET):
                 delta = 2 if key == glfw.KEY_RIGHT_BRACKET else -2
                 self.next_margin_mm = max(0, min(40, self.next_margin_mm + delta))
+                # Brackets are also native viewer camera shortcuts.
+                self.overview()
                 changed = True
         if restart:
             raise RestartTrial
@@ -94,7 +110,7 @@ class ClassroomView:
             f"{status} | {obs.time:.2f} s | {mission.points()}/100\n"
             f"Receipts: {mission.stage}/{len(mission.stations)}{signal}\n"
             f"Stop margin: {self.margin_mm} mm | next: {self.next_margin_mm} mm\n"
-            "P: pause/resume | R: replay\n"
+            "P: pause/resume | R: replay | Home: overview\n"
             "[ / ]: next stop margin -/+ 2 mm"
         )
         if result is not None and result["end_error_mm"] is not None:
@@ -162,7 +178,13 @@ def main():
     mj.mj_resetDataKeyframe(display_model, display_data, display_model.key("STAND").id)
     mj.mj_forward(display_model, display_data)
     keys = SimpleQueue()
-    shortcuts = {glfw.KEY_P, glfw.KEY_R, glfw.KEY_LEFT_BRACKET, glfw.KEY_RIGHT_BRACKET}
+    shortcuts = {
+        glfw.KEY_P,
+        glfw.KEY_R,
+        glfw.KEY_HOME,
+        glfw.KEY_LEFT_BRACKET,
+        glfw.KEY_RIGHT_BRACKET,
+    }
 
     def on_key(key):
         if key in shortcuts:
@@ -172,20 +194,23 @@ def main():
         display_model,
         display_data,
         key_callback=on_key,
-        show_left_ui=False,
-        show_right_ui=False,
+        show_left_ui=True,
+        show_right_ui=True,
     ) as window:
         mission = CampusMission(args.task, args.seed)
-        with window.lock():
-            window.cam.azimuth = 228
-            window.cam.elevation = -26
-            window.cam.distance = 0.72
-            x = 0.12 if args.task == "welcome" else max(mission.stations) * 0.48
-            window.cam.lookat[:] = (x, 0, 0.08)
+        center_x = 0.12 if args.task == "welcome" else max(mission.stations) * 0.48
         view = ClassroomView(
-            window, display_model, display_data, model, args.task, args.seed, keys
+            window,
+            display_model,
+            display_data,
+            model,
+            args.task,
+            args.seed,
+            keys,
+            center_x,
         )
         while window.is_running():
+            view.overview()
             params = view.begin()
             try:
                 row = run(

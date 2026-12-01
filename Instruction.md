@@ -77,11 +77,14 @@ $result | Select-Object success,score,red_violations,occupied_violations,fell,wa
 .\.venv\Scripts\python.exe campus_live.py --task crossing --seed 100 --out runs/classroom
 ```
 
-点一下 3D 画面，用英文输入法操作。
+窗口默认展开左右工具栏。左边可以找到 Simulation、Physics 和 Rendering，右边可以找到 Joint 和 Control。中间是校园全景。点一下中间的 3D 画面，再用英文输入法操作。
+
+![Windows 实测窗口：左侧 Simulation、中间校园路口、右侧 Joint 和 Control](examples/campus/windows-viewer.png)
 
 | 操作 | 观察什么 |
 |---|---|
 | 按 `P` 暂停，再按一次继续 | 仿真时间会停住。可以在绿灯亮起时检查 `Crossing` 是否仍显示 `occupied`。 |
+| 按 `Home` | 立即回到校园全景，保留当前轮次和成绩。左上角已经显示 PASS 或 FAIL 时，按 `R` 才会开始下一轮。 |
 | 按 `[` 或 `]` | 每次把下一轮的提前停车距离减小或增大 2 mm，可调范围为 0～40 mm。`Stop margin` 是本轮设置，`next` 是待试值。 |
 | 按 `R` | 立刻从相同种子的起点重跑，并采用 `next`。想同时保留两份成绩时，等本轮结束再按。 |
 | 关闭窗口 | 退出课堂演示。加了 `--out` 时，终端会显示本次实验目录，每个已结束的轮次各有一份 JSON。 |
