@@ -1,0 +1,11 @@
+﻿task,seed,success,score,sim_s,end_error_mm,red_violations,fell,warnings,wall_s
+dock,100,True,100,6.02,0.78,0,False,0,0.084
+dock,101,True,100,5.34,-0.21,0,False,0,0.086
+dock,102,True,100,5.04,1.06,0,False,0,0.067
+dock,103,True,100,6.2,0.97,0,False,0,0.079
+dock,104,True,100,6.48,0.27,0,False,0,0.086
+dock,105,True,100,5.26,1.28,0,False,0,0.067
+dock,106,True,100,5.28,0.32,0,False,0,0.072
+dock,107,True,100,6.96,1.06,0,False,0,0.095
+dock,108,True,100,5.54,1.04,0,False,0,0.072
+dock,109,True,100,6.68,-0.61,0,False,0,0.088

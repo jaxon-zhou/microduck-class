@@ -1,0 +1,306 @@
+{
+  "wall_s": 2.77,
+  "episodes": [
+    {
+      "episode": 1,
+      "seed": 0,
+      "score": 100
+    },
+    {
+      "episode": 2,
+      "seed": 1,
+      "score": 67
+    },
+    {
+      "episode": 3,
+      "seed": 2,
+      "score": 100
+    },
+    {
+      "episode": 4,
+      "seed": 3,
+      "score": 100
+    },
+    {
+      "episode": 5,
+      "seed": 4,
+      "score": 100
+    },
+    {
+      "episode": 6,
+      "seed": 5,
+      "score": 100
+    },
+    {
+      "episode": 7,
+      "seed": 6,
+      "score": 100
+    },
+    {
+      "episode": 8,
+      "seed": 7,
+      "score": 100
+    },
+    {
+      "episode": 9,
+      "seed": 8,
+      "score": 100
+    },
+    {
+      "episode": 10,
+      "seed": 9,
+      "score": 67
+    },
+    {
+      "episode": 11,
+      "seed": 10,
+      "score": 100
+    },
+    {
+      "episode": 12,
+      "seed": 11,
+      "score": 100
+    },
+    {
+      "episode": 13,
+      "seed": 12,
+      "score": 100
+    },
+    {
+      "episode": 14,
+      "seed": 13,
+      "score": 100
+    },
+    {
+      "episode": 15,
+      "seed": 14,
+      "score": 100
+    },
+    {
+      "episode": 16,
+      "seed": 15,
+      "score": 100
+    },
+    {
+      "episode": 17,
+      "seed": 16,
+      "score": 100
+    },
+    {
+      "episode": 18,
+      "seed": 17,
+      "score": 100
+    },
+    {
+      "episode": 19,
+      "seed": 18,
+      "score": 100
+    },
+    {
+      "episode": 20,
+      "seed": 19,
+      "score": 100
+    },
+    {
+      "episode": 21,
+      "seed": 20,
+      "score": 100
+    },
+    {
+      "episode": 22,
+      "seed": 21,
+      "score": 100
+    },
+    {
+      "episode": 23,
+      "seed": 22,
+      "score": 100
+    },
+    {
+      "episode": 24,
+      "seed": 23,
+      "score": 100
+    },
+    {
+      "episode": 25,
+      "seed": 24,
+      "score": 100
+    },
+    {
+      "episode": 26,
+      "seed": 25,
+      "score": 100
+    },
+    {
+      "episode": 27,
+      "seed": 26,
+      "score": 100
+    },
+    {
+      "episode": 28,
+      "seed": 27,
+      "score": 100
+    },
+    {
+      "episode": 29,
+      "seed": 28,
+      "score": 100
+    },
+    {
+      "episode": 30,
+      "seed": 29,
+      "score": 100
+    },
+    {
+      "episode": 31,
+      "seed": 30,
+      "score": 100
+    },
+    {
+      "episode": 32,
+      "seed": 31,
+      "score": 100
+    },
+    {
+      "episode": 33,
+      "seed": 32,
+      "score": 100
+    },
+    {
+      "episode": 34,
+      "seed": 33,
+      "score": 100
+    },
+    {
+      "episode": 35,
+      "seed": 34,
+      "score": 100
+    },
+    {
+      "episode": 36,
+      "seed": 35,
+      "score": 100
+    },
+    {
+      "episode": 37,
+      "seed": 36,
+      "score": 100
+    },
+    {
+      "episode": 38,
+      "seed": 37,
+      "score": 100
+    },
+    {
+      "episode": 39,
+      "seed": 38,
+      "score": 100
+    },
+    {
+      "episode": 40,
+      "seed": 39,
+      "score": 100
+    },
+    {
+      "episode": 41,
+      "seed": 40,
+      "score": 100
+    },
+    {
+      "episode": 42,
+      "seed": 41,
+      "score": 100
+    },
+    {
+      "episode": 43,
+      "seed": 42,
+      "score": 100
+    },
+    {
+      "episode": 44,
+      "seed": 43,
+      "score": 100
+    },
+    {
+      "episode": 45,
+      "seed": 44,
+      "score": 100
+    },
+    {
+      "episode": 46,
+      "seed": 45,
+      "score": 100
+    },
+    {
+      "episode": 47,
+      "seed": 46,
+      "score": 100
+    },
+    {
+      "episode": 48,
+      "seed": 47,
+      "score": 100
+    },
+    {
+      "episode": 49,
+      "seed": 48,
+      "score": 100
+    },
+    {
+      "episode": 50,
+      "seed": 49,
+      "score": 100
+    },
+    {
+      "episode": 51,
+      "seed": 0,
+      "score": 100
+    },
+    {
+      "episode": 52,
+      "seed": 1,
+      "score": 100
+    },
+    {
+      "episode": 53,
+      "seed": 2,
+      "score": 100
+    },
+    {
+      "episode": 54,
+      "seed": 3,
+      "score": 100
+    },
+    {
+      "episode": 55,
+      "seed": 4,
+      "score": 100
+    },
+    {
+      "episode": 56,
+      "seed": 5,
+      "score": 100
+    },
+    {
+      "episode": 57,
+      "seed": 6,
+      "score": 100
+    },
+    {
+      "episode": 58,
+      "seed": 7,
+      "score": 100
+    },
+    {
+      "episode": 59,
+      "seed": 8,
+      "score": 100
+    },
+    {
+      "episode": 60,
+      "seed": 9,
+      "score": 100
+    }
+  ],
+  "exploration_seed": 17
+}

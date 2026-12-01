@@ -1,0 +1,325 @@
+{
+  "mode": "run",
+  "task": "dock",
+  "policy": "reference",
+  "params": {
+    "stop_margin": 0.005,
+    "approach_distance": 0.045,
+    "approach_power": 0.9
+  },
+  "seed": 100,
+  "count": 10,
+  "wall_s": 0.8,
+  "results": [
+    {
+      "task": "dock",
+      "seed": 100,
+      "success": true,
+      "score": 100,
+      "sim_s": 6.02,
+      "stations": 1,
+      "total_stations": 1,
+      "targets_m": [
+        0.15230309902498
+      ],
+      "targets_deg": [],
+      "position_m": [
+        0.15308,
+        9e-05
+      ],
+      "path_m": 0.3331,
+      "end_error_mm": 0.78,
+      "min_height_m": 0.1154,
+      "max_tilt_deg": 4.24,
+      "red_violations": 0,
+      "fell": false,
+      "warnings": 0,
+      "events": [
+        {
+          "event": "station_1",
+          "t": 6.02
+        }
+      ],
+      "wall_s": 0.084
+    },
+    {
+      "task": "dock",
+      "seed": 101,
+      "success": true,
+      "score": 100,
+      "sim_s": 5.34,
+      "stations": 1,
+      "total_stations": 1,
+      "targets_m": [
+        0.13051873746683684
+      ],
+      "targets_deg": [],
+      "position_m": [
+        0.13031,
+        0.00087
+      ],
+      "path_m": 0.2835,
+      "end_error_mm": -0.21,
+      "min_height_m": 0.1154,
+      "max_tilt_deg": 4.07,
+      "red_violations": 0,
+      "fell": false,
+      "warnings": 0,
+      "events": [
+        {
+          "event": "station_1",
+          "t": 5.34
+        }
+      ],
+      "wall_s": 0.086
+    },
+    {
+      "task": "dock",
+      "seed": 102,
+      "success": true,
+      "score": 100,
+      "sim_s": 5.04,
+      "stations": 1,
+      "total_stations": 1,
+      "targets_m": [
+        0.11802555777654744
+      ],
+      "targets_deg": [],
+      "position_m": [
+        0.11909,
+        -0.00053
+      ],
+      "path_m": 0.2578,
+      "end_error_mm": 1.06,
+      "min_height_m": 0.1154,
+      "max_tilt_deg": 4.07,
+      "red_violations": 0,
+      "fell": false,
+      "warnings": 0,
+      "events": [
+        {
+          "event": "station_1",
+          "t": 5.04
+        }
+      ],
+      "wall_s": 0.067
+    },
+    {
+      "task": "dock",
+      "seed": 103,
+      "success": true,
+      "score": 100,
+      "sim_s": 6.2,
+      "stations": 1,
+      "total_stations": 1,
+      "targets_m": [
+        0.16080297609236735
+      ],
+      "targets_deg": [],
+      "position_m": [
+        0.16177,
+        0.00209
+      ],
+      "path_m": 0.3489,
+      "end_error_mm": 0.97,
+      "min_height_m": 0.1154,
+      "max_tilt_deg": 4.13,
+      "red_violations": 0,
+      "fell": false,
+      "warnings": 0,
+      "events": [
+        {
+          "event": "station_1",
+          "t": 6.2
+        }
+      ],
+      "wall_s": 0.079
+    },
+    {
+      "task": "dock",
+      "seed": 104,
+      "success": true,
+      "score": 100,
+      "sim_s": 6.48,
+      "stations": 1,
+      "total_stations": 1,
+      "targets_m": [
+        0.1722394812939363
+      ],
+      "targets_deg": [],
+      "position_m": [
+        0.17251,
+        0.00103
+      ],
+      "path_m": 0.3724,
+      "end_error_mm": 0.27,
+      "min_height_m": 0.1154,
+      "max_tilt_deg": 4.25,
+      "red_violations": 0,
+      "fell": false,
+      "warnings": 0,
+      "events": [
+        {
+          "event": "station_1",
+          "t": 6.48
+        }
+      ],
+      "wall_s": 0.086
+    },
+    {
+      "task": "dock",
+      "seed": 105,
+      "success": true,
+      "score": 100,
+      "sim_s": 5.26,
+      "stations": 1,
+      "total_stations": 1,
+      "targets_m": [
+        0.12646519839381357
+      ],
+      "targets_deg": [],
+      "position_m": [
+        0.12774,
+        0.00158
+      ],
+      "path_m": 0.275,
+      "end_error_mm": 1.28,
+      "min_height_m": 0.1154,
+      "max_tilt_deg": 3.96,
+      "red_violations": 0,
+      "fell": false,
+      "warnings": 0,
+      "events": [
+        {
+          "event": "station_1",
+          "t": 5.26
+        }
+      ],
+      "wall_s": 0.067
+    },
+    {
+      "task": "dock",
+      "seed": 106,
+      "success": true,
+      "score": 100,
+      "sim_s": 5.28,
+      "stations": 1,
+      "total_stations": 1,
+      "targets_m": [
+        0.12813956079393657
+      ],
+      "targets_deg": [],
+      "position_m": [
+        0.12846,
+        0.0007
+      ],
+      "path_m": 0.2777,
+      "end_error_mm": 0.32,
+      "min_height_m": 0.1154,
+      "max_tilt_deg": 4.07,
+      "red_violations": 0,
+      "fell": false,
+      "warnings": 0,
+      "events": [
+        {
+          "event": "station_1",
+          "t": 5.28
+        }
+      ],
+      "wall_s": 0.072
+    },
+    {
+      "task": "dock",
+      "seed": 107,
+      "success": true,
+      "score": 100,
+      "sim_s": 6.96,
+      "stations": 1,
+      "total_stations": 1,
+      "targets_m": [
+        0.18491177855490679
+      ],
+      "targets_deg": [],
+      "position_m": [
+        0.18597,
+        0.00076
+      ],
+      "path_m": 0.4091,
+      "end_error_mm": 1.06,
+      "min_height_m": 0.1154,
+      "max_tilt_deg": 4.3,
+      "red_violations": 0,
+      "fell": false,
+      "warnings": 0,
+      "events": [
+        {
+          "event": "station_1",
+          "t": 6.96
+        }
+      ],
+      "wall_s": 0.095
+    },
+    {
+      "task": "dock",
+      "seed": 108,
+      "success": true,
+      "score": 100,
+      "sim_s": 5.54,
+      "stations": 1,
+      "total_stations": 1,
+      "targets_m": [
+        0.1359609938788264
+      ],
+      "targets_deg": [],
+      "position_m": [
+        0.137,
+        0.00075
+      ],
+      "path_m": 0.2965,
+      "end_error_mm": 1.04,
+      "min_height_m": 0.1154,
+      "max_tilt_deg": 4.1,
+      "red_violations": 0,
+      "fell": false,
+      "warnings": 0,
+      "events": [
+        {
+          "event": "station_1",
+          "t": 5.54
+        }
+      ],
+      "wall_s": 0.072
+    },
+    {
+      "task": "dock",
+      "seed": 109,
+      "success": true,
+      "score": 100,
+      "sim_s": 6.68,
+      "stations": 1,
+      "total_stations": 1,
+      "targets_m": [
+        0.17915882852912762
+      ],
+      "targets_deg": [],
+      "position_m": [
+        0.17855,
+        0.0009
+      ],
+      "path_m": 0.3931,
+      "end_error_mm": -0.61,
+      "min_height_m": 0.1154,
+      "max_tilt_deg": 4.3,
+      "red_violations": 0,
+      "fell": false,
+      "warnings": 0,
+      "events": [
+        {
+          "event": "station_1",
+          "t": 6.68
+        }
+      ],
+      "wall_s": 0.088
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+﻿task,seed,success,score,sim_s,end_error_mm,red_violations,fell,warnings,wall_s
+welcome,100,True,100,2.24,,0,False,0,0.029
+welcome,101,True,100,2.26,,0,False,0,0.029
+welcome,102,True,100,2.26,,0,False,0,0.03
+welcome,103,True,100,2.26,,0,False,0,0.03
+welcome,104,True,100,2.2,,0,False,0,0.03
+welcome,105,True,100,2.26,,0,False,0,0.031
+welcome,106,True,100,2.22,,0,False,0,0.027
+welcome,107,True,100,2.24,,0,False,0,0.029
+welcome,108,True,100,2.26,,0,False,0,0.03
+welcome,109,True,100,2.24,,0,False,0,0.029

@@ -1,0 +1,41 @@
+{
+  "task": "relay",
+  "seed": 100,
+  "success": true,
+  "score": 100,
+  "sim_s": 10.62,
+  "stations": 3,
+  "total_stations": 3,
+  "targets_m": [
+    0.079190929707494,
+    0.14887415760024253,
+    0.22644902110509746
+  ],
+  "targets_deg": [],
+  "position_m": [
+    0.22765,
+    -0.00124
+  ],
+  "path_m": 0.4996,
+  "end_error_mm": 1.2,
+  "min_height_m": 0.1154,
+  "max_tilt_deg": 4.0,
+  "red_violations": 0,
+  "fell": false,
+  "warnings": 0,
+  "events": [
+    {
+      "event": "station_1",
+      "t": 3.8
+    },
+    {
+      "event": "station_2",
+      "t": 7.28
+    },
+    {
+      "event": "station_3",
+      "t": 10.62
+    }
+  ],
+  "wall_s": 19.108
+}

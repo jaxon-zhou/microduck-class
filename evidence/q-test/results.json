@@ -1,0 +1,425 @@
+{
+  "mode": "run",
+  "task": "welcome",
+  "policy": "qtable",
+  "params": {
+    "stop_margin": 0.004,
+    "approach_distance": 0.035,
+    "approach_power": 0.8
+  },
+  "seed": 100,
+  "count": 10,
+  "wall_s": 0.32,
+  "results": [
+    {
+      "task": "welcome",
+      "seed": 100,
+      "success": true,
+      "score": 100,
+      "sim_s": 2.24,
+      "stations": 3,
+      "total_stations": 3,
+      "targets_m": [],
+      "targets_deg": [
+        27.36612144517766,
+        -22.749226082589544,
+        28.41902310748855
+      ],
+      "position_m": [
+        0.00082,
+        -0.00011
+      ],
+      "path_m": 0.0111,
+      "end_error_mm": null,
+      "min_height_m": 0.1154,
+      "max_tilt_deg": 1.83,
+      "red_violations": 0,
+      "fell": false,
+      "warnings": 0,
+      "events": [
+        {
+          "event": "station_1",
+          "t": 1.12
+        },
+        {
+          "event": "station_2",
+          "t": 1.68
+        },
+        {
+          "event": "station_3",
+          "t": 2.24
+        }
+      ],
+      "wall_s": 0.029
+    },
+    {
+      "task": "welcome",
+      "seed": 101,
+      "success": true,
+      "score": 100,
+      "sim_s": 2.26,
+      "stations": 3,
+      "total_stations": 3,
+      "targets_m": [],
+      "targets_deg": [
+        23.269388434824815,
+        -26.306616559510232,
+        19.361458672804577
+      ],
+      "position_m": [
+        0.00146,
+        6e-05
+      ],
+      "path_m": 0.0092,
+      "end_error_mm": null,
+      "min_height_m": 0.1154,
+      "max_tilt_deg": 1.67,
+      "red_violations": 0,
+      "fell": false,
+      "warnings": 0,
+      "events": [
+        {
+          "event": "station_1",
+          "t": 1.12
+        },
+        {
+          "event": "station_2",
+          "t": 1.7
+        },
+        {
+          "event": "station_3",
+          "t": 2.26
+        }
+      ],
+      "wall_s": 0.029
+    },
+    {
+      "task": "welcome",
+      "seed": 102,
+      "success": true,
+      "score": 100,
+      "sim_s": 2.26,
+      "stations": 3,
+      "total_stations": 3,
+      "targets_m": [],
+      "targets_deg": [
+        -21.988465330140983,
+        25.5954204953277,
+        -24.80266445548438
+      ],
+      "position_m": [
+        0.00096,
+        -0.00014
+      ],
+      "path_m": 0.0094,
+      "end_error_mm": null,
+      "min_height_m": 0.1154,
+      "max_tilt_deg": 1.71,
+      "red_violations": 0,
+      "fell": false,
+      "warnings": 0,
+      "events": [
+        {
+          "event": "station_1",
+          "t": 1.12
+        },
+        {
+          "event": "station_2",
+          "t": 1.7
+        },
+        {
+          "event": "station_3",
+          "t": 2.26
+        }
+      ],
+      "wall_s": 0.03
+    },
+    {
+      "task": "welcome",
+      "seed": 103,
+      "success": true,
+      "score": 100,
+      "sim_s": 2.26,
+      "stations": 3,
+      "total_stations": 3,
+      "targets_m": [],
+      "targets_deg": [
+        -26.70286740799767,
+        30.156995052064207,
+        -27.477252152682905
+      ],
+      "position_m": [
+        0.00088,
+        6e-05
+      ],
+      "path_m": 0.0123,
+      "end_error_mm": null,
+      "min_height_m": 0.1154,
+      "max_tilt_deg": 1.9,
+      "red_violations": 0,
+      "fell": false,
+      "warnings": 0,
+      "events": [
+        {
+          "event": "station_1",
+          "t": 1.12
+        },
+        {
+          "event": "station_2",
+          "t": 1.7
+        },
+        {
+          "event": "station_3",
+          "t": 2.26
+        }
+      ],
+      "wall_s": 0.03
+    },
+    {
+      "task": "welcome",
+      "seed": 104,
+      "success": true,
+      "score": 100,
+      "sim_s": 2.2,
+      "stations": 3,
+      "total_stations": 3,
+      "targets_m": [],
+      "targets_deg": [
+        -22.09198583307261,
+        16.147137822960403,
+        -17.978296173684917
+      ],
+      "position_m": [
+        0.00127,
+        -0.00017
+      ],
+      "path_m": 0.008,
+      "end_error_mm": null,
+      "min_height_m": 0.1154,
+      "max_tilt_deg": 1.61,
+      "red_violations": 0,
+      "fell": false,
+      "warnings": 0,
+      "events": [
+        {
+          "event": "station_1",
+          "t": 1.12
+        },
+        {
+          "event": "station_2",
+          "t": 1.66
+        },
+        {
+          "event": "station_3",
+          "t": 2.2
+        }
+      ],
+      "wall_s": 0.03
+    },
+    {
+      "task": "welcome",
+      "seed": 105,
+      "success": true,
+      "score": 100,
+      "sim_s": 2.26,
+      "stations": 3,
+      "total_stations": 3,
+      "targets_m": [],
+      "targets_deg": [
+        -20.872798907053735,
+        27.92865174827963,
+        -21.220560361089024
+      ],
+      "position_m": [
+        0.00145,
+        -7e-05
+      ],
+      "path_m": 0.0096,
+      "end_error_mm": null,
+      "min_height_m": 0.1154,
+      "max_tilt_deg": 1.78,
+      "red_violations": 0,
+      "fell": false,
+      "warnings": 0,
+      "events": [
+        {
+          "event": "station_1",
+          "t": 1.14
+        },
+        {
+          "event": "station_2",
+          "t": 1.7
+        },
+        {
+          "event": "station_3",
+          "t": 2.26
+        }
+      ],
+      "wall_s": 0.031
+    },
+    {
+      "task": "welcome",
+      "seed": 106,
+      "success": true,
+      "score": 100,
+      "sim_s": 2.22,
+      "stations": 3,
+      "total_stations": 3,
+      "targets_m": [],
+      "targets_deg": [
+        16.91972661756188,
+        -28.5165931240346,
+        28.488262215357146
+      ],
+      "position_m": [
+        0.00101,
+        -8e-05
+      ],
+      "path_m": 0.011,
+      "end_error_mm": null,
+      "min_height_m": 0.1154,
+      "max_tilt_deg": 1.92,
+      "red_violations": 0,
+      "fell": false,
+      "warnings": 0,
+      "events": [
+        {
+          "event": "station_1",
+          "t": 1.1
+        },
+        {
+          "event": "station_2",
+          "t": 1.66
+        },
+        {
+          "event": "station_3",
+          "t": 2.22
+        }
+      ],
+      "wall_s": 0.027
+    },
+    {
+      "task": "welcome",
+      "seed": 107,
+      "success": true,
+      "score": 100,
+      "sim_s": 2.24,
+      "stations": 3,
+      "total_stations": 3,
+      "targets_m": [],
+      "targets_deg": [
+        23.507338984743644,
+        -20.822755151280635,
+        18.174821777343666
+      ],
+      "position_m": [
+        0.00144,
+        -6e-05
+      ],
+      "path_m": 0.0082,
+      "end_error_mm": null,
+      "min_height_m": 0.1154,
+      "max_tilt_deg": 1.58,
+      "red_violations": 0,
+      "fell": false,
+      "warnings": 0,
+      "events": [
+        {
+          "event": "station_1",
+          "t": 1.12
+        },
+        {
+          "event": "station_2",
+          "t": 1.7
+        },
+        {
+          "event": "station_3",
+          "t": 2.24
+        }
+      ],
+      "wall_s": 0.029
+    },
+    {
+      "task": "welcome",
+      "seed": 108,
+      "success": true,
+      "score": 100,
+      "sim_s": 2.26,
+      "stations": 3,
+      "total_stations": 3,
+      "targets_m": [],
+      "targets_deg": [
+        27.309127832483416,
+        -21.892500998914198,
+        31.048849043075823
+      ],
+      "position_m": [
+        0.00082,
+        -0.00012
+      ],
+      "path_m": 0.0111,
+      "end_error_mm": null,
+      "min_height_m": 0.1154,
+      "max_tilt_deg": 1.83,
+      "red_violations": 0,
+      "fell": false,
+      "warnings": 0,
+      "events": [
+        {
+          "event": "station_1",
+          "t": 1.12
+        },
+        {
+          "event": "station_2",
+          "t": 1.68
+        },
+        {
+          "event": "station_3",
+          "t": 2.26
+        }
+      ],
+      "wall_s": 0.03
+    },
+    {
+      "task": "welcome",
+      "seed": 109,
+      "success": true,
+      "score": 100,
+      "sim_s": 2.24,
+      "stations": 3,
+      "total_stations": 3,
+      "targets_m": [],
+      "targets_deg": [
+        -19.56466774302222,
+        23.74743733426021,
+        -20.66473106799633
+      ],
+      "position_m": [
+        0.00137,
+        -0.00019
+      ],
+      "path_m": 0.0081,
+      "end_error_mm": null,
+      "min_height_m": 0.1154,
+      "max_tilt_deg": 1.64,
+      "red_violations": 0,
+      "fell": false,
+      "warnings": 0,
+      "events": [
+        {
+          "event": "station_1",
+          "t": 1.12
+        },
+        {
+          "event": "station_2",
+          "t": 1.68
+        },
+        {
+          "event": "station_3",
+          "t": 2.24
+        }
+      ],
+      "wall_s": 0.029
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+﻿task,seed,success,score,sim_s,end_error_mm,red_violations,fell,warnings,wall_s
+welcome,100,True,100,2.26,,0,False,0,5.744
+dock,100,True,100,6.08,0.71,0,False,0,11.604
+crossing,100,True,100,12.2,0.15,0,False,0,21.377
+relay,100,True,100,10.62,1.2,0,False,0,19.108

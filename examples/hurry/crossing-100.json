@@ -1,0 +1,35 @@
+{
+  "task": "crossing",
+  "seed": 100,
+  "success": false,
+  "score": 35,
+  "sim_s": 7.02,
+  "stations": 1,
+  "total_stations": 1,
+  "targets_m": [
+    0.19337164125755724
+  ],
+  "targets_deg": [],
+  "position_m": [
+    0.19638,
+    0.0026
+  ],
+  "path_m": 0.4365,
+  "end_error_mm": 3.01,
+  "min_height_m": 0.1154,
+  "max_tilt_deg": 4.31,
+  "red_violations": 1,
+  "fell": false,
+  "warnings": 0,
+  "events": [
+    {
+      "event": "crossed_red",
+      "t": 3.88
+    },
+    {
+      "event": "station_1",
+      "t": 7.02
+    }
+  ],
+  "wall_s": 15.049
+}
