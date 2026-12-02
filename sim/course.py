@@ -137,16 +137,30 @@ class Gait:
 
     def __init__(self, model):
         self.base = model.key("STAND").ctrl.copy()
-        self.power = self.phase = 0.0
+        self.power = self.phase = self.direction = self.turn = 0.0
+        self.side = self.crouch = 0.0
 
-    def apply(self, data, command):
+    def apply(self, data, command, *, turn=0.0, nod=0.0, side=0.0, crouch=0.0):
         power, yaw = command
-        if not math.isfinite(power) or not math.isfinite(yaw):
+        if not all(map(math.isfinite, (power, yaw, turn, nod, side, crouch))):
             raise ValueError("Policy returned a non-finite command")
-        power = min(max(power, 0.0), 1.0)
-        self.power += np.clip(power - self.power, -DT / 0.32, DT / 0.32)
+        power = min(max(power, -1.0), 1.0)
+        turn = min(max(turn, -1.0), 1.0)
+        side = min(max(side, -1.0), 1.0)
+        amplitude = max(abs(power), abs(turn), abs(side))
+        self.power += np.clip(amplitude - self.power, -DT / 0.32, DT / 0.32)
+        if amplitude:
+            self.direction = power / amplitude
+        self.turn += np.clip(turn - self.turn, -0.12, 0.12)
+        self.side += min(max(side - self.side, -0.09), 0.09)
+        self.crouch += min(max(min(max(crouch, 0), 1) - self.crouch, -0.03), 0.03)
         data.ctrl[:] = self.base
         data.ctrl[7] = np.clip(yaw, -0.7, 0.7)
+        data.ctrl[6] += np.clip(nod, -0.45, 0.45)
+        if self.crouch:
+            for offset, sign in ((0, 1), (9, -1)):
+                bend = sign * 0.83 * self.crouch
+                data.ctrl[offset + 2 : offset + 5] += (bend / 2, bend, bend / 2)
         if self.power <= 1e-8:
             self.phase = 0.0
             return
@@ -154,10 +168,24 @@ class Gait:
         for offset, side in ((0, 1), (9, -1)):
             swing = max(0, math.cos(a) * side)
             knee = self.knee_bend * swing**self.lift_exponent
-            hip = self.stride * math.sin(a) * side + 0.5 * knee + self.hip_bias
-            data.ctrl[offset + 1] += self.power * self.roll_amplitude * math.sin(
-                a + self.roll_phase
+            hip = (
+                self.direction * self.stride * math.sin(a) * side
+                + 0.5 * knee
+                + self.direction * self.hip_bias
             )
+            # Twist each supporting leg in opposition. Keep the smaller hip-yaw
+            # excursion during translation; in-place turns can use a wider arc.
+            yaw_range = 0.10 - 0.065 * abs(self.direction)
+            if abs(self.side) > 0.01:
+                # Both planted hips bias the trunk toward the commanded yaw;
+                # without this a long lateral traverse tends to spin the body.
+                yaw_range = 0.055
+                data.ctrl[offset] += 0.12 * self.turn
+            data.ctrl[offset] -= self.turn * yaw_range * math.sin(a) * side
+            data.ctrl[offset + 1] += (
+                self.power * self.roll_amplitude * math.sin(a + self.roll_phase)
+            )
+            data.ctrl[offset + 1] += 0.050 * self.side * math.sin(a) * side
             data.ctrl[offset + 2] += side * self.power * hip
             data.ctrl[offset + 3] += side * self.power * knee
             data.ctrl[offset + 4] += side * self.power * (knee - hip)
@@ -189,11 +217,28 @@ def run(
     trunk = model.body("trunk_base").id
     gait = Gait(model)
     xs = deque([float(data.qpos[0])], maxlen=11)
+    ys = deque([float(data.qpos[1])], maxlen=11)
     speed = 0.0
     path = 0.0
     minimum_height = float(data.qpos[2])
     max_tilt = 0.0
-    obs = mission.observe(0, 0, 0, 0, float(data.qpos[head]))
+    pitch_joint = model.jnt_qposadr[model.joint("head_pitch").id]
+
+    def observation(t, x, y, speed):
+        args = (t, x, y, speed, float(data.qpos[head]))
+        if not campus:
+            return mission.observe(*args)
+        rotation = data.xmat[trunk]
+        return mission.observe(
+            *args,
+            planar_speed=math.hypot(
+                speed, (ys[-1] - ys[0]) / (max(1, len(ys) - 1) * DT)
+            ),
+            heading=math.atan2(rotation[3], rotation[0]),
+            head_pitch=float(data.qpos[pitch_joint] - gait.base[6]),
+        )
+
+    obs = observation(0, 0, 0, 0)
     for tick in range(round((60 if campus else LIMIT[task]) / DT)):
         if campus:
             mission.sync(model, data, obs.time)
@@ -201,22 +246,34 @@ def run(
             recorder.frame(data, mission, obs)
         command = policy(obs, params) if obs.time >= 0.6 else (0.0, 0.0)
         if campus:
-            mission.confirm = len(command) == 3 and bool(command[2])
-        gait.apply(data, command[:2])
+            mission.confirm = len(command) >= 3 and bool(command[2])
+        power, yaw = command[:2]
+        if not campus and power < 0:
+            power = 0.0
+        gait.apply(
+            data,
+            (power, yaw),
+            turn=getattr(command, "turn", 0.0),
+            nod=getattr(command, "nod", 0.0),
+            side=getattr(command, "side", 0.0),
+        )
         mj.mj_step(model, data, nstep=10)
         x, y = map(float, data.qpos[:2])
         path += math.hypot(x - obs.x, y - obs.y)
         xs.append(x)
+        ys.append(y)
         speed = (xs[-1] - xs[0]) / ((len(xs) - 1) * DT)
-        obs = mission.observe((tick + 1) * DT, x, y, speed, float(data.qpos[head]))
+        obs = observation((tick + 1) * DT, x, y, speed)
         upright = float(data.xmat[trunk, 8])
         minimum_height = min(minimum_height, float(data.qpos[2]))
         max_tilt = max(max_tilt, math.degrees(math.acos(np.clip(upright, -1, 1))))
+        if campus and task == "dock" and mission.phase == "park":
+            mission.measure_parking(model, data)
         mission.update(obs, float(data.qpos[2]), upright)
         if mission.fell or mission.stage == len(mission.stations):
             break
         # Refresh the observation if this tick advanced the task.
-        obs = mission.observe(obs.time, x, y, speed, obs.head_yaw)
+        obs = observation(obs.time, x, y, speed)
     warnings = int(sum(data.warning.number))
     score = mission.points()
     success = score == 100 and not warnings
@@ -234,6 +291,17 @@ def run(
         stations=mission.stage,
         total_stations=len(mission.stations),
         targets_m=mission.stations if task != "welcome" else [],
+        **(
+            {
+                "parking_target_xy_m": [mission.stations[0], mission.station_y],
+                "parking_error_mm": round(
+                    1000 * math.hypot(obs.x - obs.station_x, obs.y - mission.station_y),
+                    2,
+                ),
+            }
+            if campus and task == "dock"
+            else {}
+        ),
         targets_deg=np.rad2deg(mission.angles).tolist() if task == "welcome" else [],
         position_m=[round(obs.x, 5), round(obs.y, 5)],
         path_m=round(path, 4),

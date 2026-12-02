@@ -3,7 +3,7 @@
   "seed": 107,
   "success": true,
   "score": 100,
-  "sim_s": 15.34,
+  "sim_s": 18.14,
   "stations": 3,
   "total_stations": 3,
   "targets_m": [
@@ -13,12 +13,12 @@
   ],
   "targets_deg": [],
   "position_m": [
-    0.3824,
-    0.01781
+    0.39157,
+    0.01743
   ],
-  "path_m": 0.965,
-  "end_error_mm": 0.99,
-  "min_height_m": 0.1099,
+  "path_m": 1.1763,
+  "end_error_mm": 10.17,
+  "min_height_m": 0.1098,
   "max_tilt_deg": 18.0,
   "red_violations": 0,
   "fell": false,
@@ -33,11 +33,20 @@
       "t": 10.68
     },
     {
+      "event": "entered_turn_bay",
+      "t": 13.72,
+      "x_m": 0.369,
+      "y_m": 0.0169,
+      "heading_deg": 10.2,
+      "head_yaw_deg": 0.0,
+      "head_pitch_deg": 0.6
+    },
+    {
       "event": "receipt_3",
-      "t": 15.34
+      "t": 18.14
     }
   ],
-  "wall_s": 0.233,
+  "wall_s": 0.467,
   "receipts": [
     {
       "station": 1,
@@ -46,7 +55,9 @@
       "required_s": 1.4,
       "x_m": 0.14177687079938053,
       "y_m": 0.0018912625378204396,
+      "heading_deg": 2.2,
       "speed_m_s": -4.807039952092751e-05,
+      "planar_speed_m_s": 5.465727120165306e-05,
       "error": 0.003867893771348885,
       "error_unit": "m"
     },
@@ -57,19 +68,23 @@
       "required_s": 2.6,
       "x_m": 0.27387417484334603,
       "y_m": 0.009225232830557676,
+      "heading_deg": 3.7,
       "speed_m_s": -0.0001694468553323225,
+      "planar_speed_m_s": 0.00017169901484637146,
       "error": 0.006011763503091183,
       "error_unit": "m"
     },
     {
       "station": 3,
-      "t": 15.34,
+      "t": 18.14,
       "held_s": 1.8,
       "required_s": 1.8,
-      "x_m": 0.3823978720827394,
-      "y_m": 0.01780565559470652,
-      "speed_m_s": 0.00026109179489614,
-      "error": 0.0009942050618476084,
+      "x_m": 0.3915713356403058,
+      "y_m": 0.01742813715505714,
+      "heading_deg": 32.7,
+      "speed_m_s": -0.00012566579019462898,
+      "planar_speed_m_s": 0.00014159033329638174,
+      "error": 0.010167668619413983,
       "error_unit": "m"
     }
   ],

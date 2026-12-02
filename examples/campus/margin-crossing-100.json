@@ -1,0 +1,191 @@
+[
+  {
+    "task": "crossing",
+    "seed": 100,
+    "success": true,
+    "score": 100,
+    "sim_s": 23.34,
+    "stations": 1,
+    "total_stations": 1,
+    "targets_m": [
+      0.2997260439492137
+    ],
+    "targets_deg": [],
+    "position_m": [
+      0.30292,
+      0.00349
+    ],
+    "path_m": 0.7285,
+    "end_error_mm": 3.2,
+    "min_height_m": 0.1099,
+    "max_tilt_deg": 17.73,
+    "red_violations": 0,
+    "fell": false,
+    "warnings": 0,
+    "events": [
+      {
+        "event": "yielded",
+        "t": 3.52
+      },
+      {
+        "event": "checked_left",
+        "t": 3.84,
+        "x_m": 0.0945,
+        "y_m": -0.0022,
+        "heading_deg": 0.2,
+        "head_yaw_deg": 17.3,
+        "head_pitch_deg": 0.6
+      },
+      {
+        "event": "checked_right",
+        "t": 4.48,
+        "x_m": 0.0942,
+        "y_m": -0.0022,
+        "heading_deg": 0.2,
+        "head_yaw_deg": -17.3,
+        "head_pitch_deg": 0.6
+      },
+      {
+        "event": "crossed_green",
+        "t": 17.66
+      },
+      {
+        "event": "receipt_1",
+        "t": 23.34
+      }
+    ],
+    "wall_s": 0.42,
+    "receipts": [
+      {
+        "station": 1,
+        "t": 23.34,
+        "held_s": 2.0,
+        "required_s": 2.0,
+        "x_m": 0.30292482971144874,
+        "y_m": 0.0034948875764311037,
+        "heading_deg": -0.2,
+        "speed_m_s": -0.00023405928474218296,
+        "planar_speed_m_s": 0.00023508840749619114,
+        "error": 0.0031987857622350346,
+        "error_unit": "m"
+      }
+    ],
+    "occupied_violations": 0,
+    "profile": "campus",
+    "stop_margin_mm": 4
+  },
+  {
+    "task": "crossing",
+    "seed": 100,
+    "success": true,
+    "score": 100,
+    "sim_s": 22.9,
+    "stations": 1,
+    "total_stations": 1,
+    "targets_m": [
+      0.2997260439492137
+    ],
+    "targets_deg": [],
+    "position_m": [
+      0.28992,
+      -0.01219
+    ],
+    "path_m": 0.7563,
+    "end_error_mm": -9.81,
+    "min_height_m": 0.1099,
+    "max_tilt_deg": 17.31,
+    "red_violations": 0,
+    "fell": false,
+    "warnings": 0,
+    "events": [
+      {
+        "event": "yielded",
+        "t": 2.7
+      },
+      {
+        "event": "checked_left",
+        "t": 3.02,
+        "x_m": 0.0738,
+        "y_m": -0.0012,
+        "heading_deg": -2.7,
+        "head_yaw_deg": 17.2,
+        "head_pitch_deg": 0.6
+      },
+      {
+        "event": "checked_right",
+        "t": 3.66,
+        "x_m": 0.0738,
+        "y_m": -0.0012,
+        "heading_deg": -2.6,
+        "head_yaw_deg": -17.3,
+        "head_pitch_deg": 0.6
+      },
+      {
+        "event": "crossed_green",
+        "t": 17.48
+      },
+      {
+        "event": "receipt_1",
+        "t": 22.9
+      }
+    ],
+    "wall_s": 0.431,
+    "receipts": [
+      {
+        "station": 1,
+        "t": 22.900000000000002,
+        "held_s": 2.0,
+        "required_s": 2.0,
+        "x_m": 0.28991648772574236,
+        "y_m": -0.012191305260784657,
+        "heading_deg": -2.3,
+        "speed_m_s": -8.398558467043182e-05,
+        "planar_speed_m_s": 0.00012899242214358482,
+        "error": 0.00980955622347135,
+        "error_unit": "m"
+      }
+    ],
+    "occupied_violations": 0,
+    "profile": "campus",
+    "stop_margin_mm": 20
+  },
+  {
+    "task": "crossing",
+    "seed": 100,
+    "success": false,
+    "score": 30,
+    "sim_s": 60.0,
+    "stations": 0,
+    "total_stations": 1,
+    "targets_m": [
+      0.2997260439492137
+    ],
+    "targets_deg": [],
+    "position_m": [
+      0.27853,
+      0.00063
+    ],
+    "path_m": 0.7079,
+    "end_error_mm": -21.19,
+    "min_height_m": 0.11,
+    "max_tilt_deg": 18.57,
+    "red_violations": 0,
+    "fell": false,
+    "warnings": 0,
+    "events": [
+      {
+        "event": "crossed_green",
+        "t": 17.6
+      },
+      {
+        "event": "crossed_without_scan",
+        "t": 17.6
+      }
+    ],
+    "wall_s": 1.109,
+    "receipts": [],
+    "occupied_violations": 0,
+    "profile": "campus",
+    "stop_margin_mm": 40
+  }
+]

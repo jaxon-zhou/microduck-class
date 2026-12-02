@@ -10,15 +10,15 @@ from PIL import Image, ImageDraw, ImageFont
 
 TITLES = dict(
     welcome="迎新服务台",
-    dock="材料寄存柜",
+    dock="路侧倒车入库",
     crossing="行人优先的校园路口",
     relay="三间实验室连续签收",
 )
 GOALS = dict(
-    welcome="等候呼叫，转头回应三名来客",
-    dock="走到柜台，停稳并发送材料",
-    crossing="红灯等稳；绿灯且人行道清空后通行",
-    relay="按顺序取得三个实验室的电子回执",
+    welcome="向来客点头；望向路牌，再看回来客",
+    dock="过黄线、停稳并转身；倒进路侧蓝位，双脚入位",
+    crossing="停稳后左右看；等最后一位行人走完",
+    relay="依次签收三站；末站踏步转向亮灯的读头",
 )
 
 
@@ -36,13 +36,17 @@ class CampusVideo:
         choices = [
             "C:/Windows/Fonts/msyh.ttc",
             "/System/Library/Fonts/PingFang.ttc",
+            "/System/Library/Fonts/STHeiti Light.ttc",
+            "/System/Library/Fonts/Supplemental/Songti.ttc",
+            "/System/Library/Fonts/Hiragino Sans GB.ttc",
             "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
         ]
         font = next((p for p in choices if Path(p).exists()), None)
         if font is None:
             self.renderer.close()
             raise RuntimeError(
-                "Campus video needs a CJK font: install fonts-noto-cjk on Linux."
+                "Campus video needs a Chinese font (Microsoft YaHei, PingFang, "
+                "STHeiti, Songti, Hiragino Sans GB, or Noto Sans CJK)."
             )
         self.font = {s: ImageFont.truetype(font, s) for s in (14, 17, 21, 27)}
         self.temp = self.path.with_suffix(".partial.mp4")
@@ -81,6 +85,11 @@ class CampusVideo:
             0,
             0.08,
         ]
+        if m.task == "dock":
+            self.camera.lookat[:] = (m.marker_x * 0.52, m.station_y * 0.35, 0.047)
+            self.camera.azimuth = 92 if m.side > 0 else -88
+            self.camera.elevation = -56
+            self.camera.distance = 0.94
         self.renderer.update_scene(data, camera=self.camera)
         im = Image.new("RGB", (940, 480), "#112535")
         im.paste(Image.fromarray(self.renderer.render()), (0, 59))
@@ -103,6 +112,18 @@ class CampusVideo:
                 214,
                 f"朝向误差   {abs(math.degrees(o.head_yaw-o.target_angle)):.1f}°",
             )
+        elif m.task == "dock":
+            which = "左" if m.side > 0 else "右"
+            label(
+                655,
+                184,
+                f"{which}侧车位   中心距 {math.hypot(o.x-o.station_x,o.y-o.station_y)*100:.1f} cm",
+            )
+            label(
+                655,
+                214,
+                f"车位方向 {math.degrees(m.bay_heading):+.0f}°   机身 {math.degrees(o.heading):+.0f}°",
+            )
         else:
             label(655, 184, f"距本站中心   {(o.station_x-o.x)*100:+.1f} cm")
             label(655, 214, f"纵向速度   {o.speed*100:+.1f} cm/s")
@@ -116,6 +137,13 @@ class CampusVideo:
             )
         else:
             label(655, 245, f"本次连续确认   {m.held:.1f} / {m.dwell[m.index]:.1f} 秒")
+        if m.task == "relay" and o.station_number == 3:
+            label(
+                655,
+                269,
+                f"机身朝向 {math.degrees(o.heading):.0f}° / 目标 {math.degrees(o.target_heading):+.0f}°",
+                14,
+            )
         label(655, 290, "事件记录", 14, "#90d9cc")
         names = {
             "yielded": "已在红灯前等稳",
@@ -123,6 +151,17 @@ class CampusVideo:
             "crossed_red": "红灯越线",
             "occupied_crosswalk": "进入行人占用区",
             "fall": "倾倒",
+            "faced_visitor": "已转向来客",
+            "nodded": "已点头",
+            "indicated_route": "已向路牌指路",
+            "aligned_with_bay": "机身已对准斜列车位",
+            "reversed_across_curb": "已倒过车位入口",
+            "passed_marker": "已越过换向标线",
+            "ready_to_reverse": "已停稳，可以倒退",
+            "checked_left": "已向左察看",
+            "checked_right": "已向右察看",
+            "crossed_without_scan": "越线前漏查来向",
+            "entered_turn_bay": "已进入转身区",
         }
         for i, e in enumerate(m.events[-5:]):
             name = e["event"]

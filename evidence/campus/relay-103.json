@@ -3,7 +3,7 @@
   "seed": 103,
   "success": true,
   "score": 100,
-  "sim_s": 15.02,
+  "sim_s": 19.06,
   "stations": 3,
   "total_stations": 3,
   "targets_m": [
@@ -13,12 +13,12 @@
   ],
   "targets_deg": [],
   "position_m": [
-    0.36942,
-    -0.01999
+    0.39001,
+    -0.02506
   ],
-  "path_m": 0.9198,
-  "end_error_mm": 5.91,
-  "min_height_m": 0.1099,
+  "path_m": 1.2593,
+  "end_error_mm": 26.49,
+  "min_height_m": 0.1098,
   "max_tilt_deg": 18.59,
   "red_violations": 0,
   "fell": false,
@@ -33,11 +33,20 @@
       "t": 10.14
     },
     {
+      "event": "entered_turn_bay",
+      "t": 13.48,
+      "x_m": 0.3569,
+      "y_m": -0.0203,
+      "heading_deg": -2.2,
+      "head_yaw_deg": -0.0,
+      "head_pitch_deg": 0.6
+    },
+    {
       "event": "receipt_3",
-      "t": 15.02
+      "t": 19.06
     }
   ],
-  "wall_s": 0.218,
+  "wall_s": 0.326,
   "receipts": [
     {
       "station": 1,
@@ -46,7 +55,9 @@
       "required_s": 1.4,
       "x_m": 0.12790808558239938,
       "y_m": -0.002634337104049154,
+      "heading_deg": -3.4,
       "speed_m_s": 1.5570374549273014e-05,
+      "planar_speed_m_s": 1.7368789516867984e-05,
       "error": 0.001209701699448562,
       "error_unit": "m"
     },
@@ -57,19 +68,23 @@
       "required_s": 2.6,
       "x_m": 0.24863940170171775,
       "y_m": -0.011541725318637739,
+      "heading_deg": -1.6,
       "speed_m_s": 2.7009798298782695e-05,
+      "planar_speed_m_s": 4.473565897474566e-05,
       "error": 0.0015300072512223484,
       "error_unit": "m"
     },
     {
       "station": 3,
-      "t": 15.02,
+      "t": 19.06,
       "held_s": 1.8,
       "required_s": 1.8,
-      "x_m": 0.36942180981113454,
-      "y_m": -0.019985772924053225,
-      "speed_m_s": -5.2984005996792316e-05,
-      "error": 0.005906274522906485,
+      "x_m": 0.39000836286621776,
+      "y_m": -0.02505684374616245,
+      "heading_deg": 27.2,
+      "speed_m_s": 2.3233272003486682e-06,
+      "planar_speed_m_s": 1.9026291045783686e-05,
+      "error": 0.026492827577989708,
       "error_unit": "m"
     }
   ],

@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 from copy import copy
 from dataclasses import replace
 from pathlib import Path
@@ -12,6 +13,7 @@ from time import monotonic, sleep
 import glfw
 import mujoco as mj
 import mujoco.viewer
+import numpy as np
 
 from sim.campus_scene import CampusMission, build
 from sim.course import TASKS, run
@@ -40,6 +42,8 @@ class ClassroomView:
         self.center_x = center_x
         self.next_margin_mm = round(1000 * Parameters().stop_margin)
         self.trial = 0
+        self.state_spec = mj.mjtState.mjSTATE_INTEGRATION
+        self.state = None
 
     def overview(self):
         with self.window.lock():
@@ -48,6 +52,14 @@ class ClassroomView:
             cam.fixedcamid = cam.trackbodyid = -1
             cam.azimuth, cam.elevation, cam.distance = 228, -26, 0.72
             cam.lookat[:] = (self.center_x, 0, 0.08)
+            if self.task == "dock":
+                m = CampusMission("dock", self.seed)
+                cam.azimuth, cam.elevation, cam.distance = (
+                    (92 if m.side > 0 else -88),
+                    -56,
+                    0.94,
+                )
+                cam.lookat[:] = (m.marker_x * 0.52, m.station_y * 0.35, 0.047)
 
     def begin(self):
         self.trial += 1
@@ -105,10 +117,13 @@ class ClassroomView:
             light = "red" if obs.red else "green"
             occupancy = "occupied" if obs.occupied else "clear"
             signal = f"\nLight: {light} | Crossing: {occupancy}"
+        if self.task == "dock":
+            signal = f"\nBay: {'left' if mission.side>0 else 'right'} | center error: {100*math.hypot(obs.x-obs.station_x,obs.y-obs.station_y):.1f} cm"
         hud = (
             f"{self.task} | seed {self.seed} | trial {self.trial}\n"
             f"{status} | {obs.time:.2f} s | {mission.points()}/100\n"
             f"Receipts: {mission.stage}/{len(mission.stations)}{signal}\n"
+            f"Action: {obs.phase} | body: {math.degrees(obs.heading):+.0f} deg\n"
             f"Stop margin: {self.margin_mm} mm | next: {self.next_margin_mm} mm\n"
             "P: pause/resume | R: replay | Home: overview\n"
             "[ / ]: next stop margin -/+ 2 mm"
@@ -134,7 +149,13 @@ class ClassroomView:
         # Keep native viewer edits out of the scored simulation state.
         with self.window.lock():
             self.display_model.geom_rgba[:] = self.model.geom_rgba
-            mj.mj_copyData(self.display_data, self.display_model, data)
+            if self.state is None:
+                self.state = np.empty(mj.mj_stateSize(self.model, self.state_spec))
+            mj.mj_getState(self.model, data, self.state, self.state_spec)
+            mj.mj_setState(
+                self.display_model, self.display_data, self.state, self.state_spec
+            )
+            mj.mj_forward(self.display_model, self.display_data)
         self.show_status(mission, obs)
         self.window.sync()
         while True:
@@ -161,8 +182,13 @@ class ClassroomView:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--task", choices=TASKS, default="crossing")
+    parser.add_argument("--task", choices=(*TASKS, "navigation"), default="crossing")
     parser.add_argument("--seed", type=int, default=100)
+    parser.add_argument(
+        "--once",
+        action="store_true",
+        help="close after the first completed trial (class demo or platform check)",
+    )
     parser.add_argument(
         "--out", type=Path, help="save completed trials in a new session folder"
     )
@@ -172,6 +198,23 @@ def main():
         args.out.mkdir(exist_ok=True, parents=True)
         session = Path(mkdtemp(prefix=f"{args.task}-{args.seed}-", dir=args.out))
         print(f"Trial records: {session}", flush=True)
+    if args.task == "navigation":
+        from sim.navigation_view import live
+
+        trial = 0
+
+        def save(row):
+            nonlocal trial
+            trial += 1
+            if session:
+                (session / f"trial-{trial:03d}.json").write_text(
+                    json.dumps(row, indent=2), encoding="utf-8"
+                )
+
+        row = live(args.seed, once=args.once, save=save)
+        if args.once and row is not None and not row["success"]:
+            raise SystemExit(1)
+        return
     model = build(CampusMission(args.task, args.seed))
     display_model = copy(model)
     display_data = mj.MjData(display_model)
@@ -239,6 +282,10 @@ def main():
                     f"{row['stations']}/{row['total_stations']} receipts",
                     flush=True,
                 )
+                if args.once:
+                    if not row["success"]:
+                        raise SystemExit(1)
+                    break
                 view.wait_for_replay(mission, row)
             except RestartTrial:
                 mission = CampusMission(args.task, args.seed)

@@ -3,7 +3,7 @@
   "seed": 100,
   "success": false,
   "score": 65,
-  "sim_s": 17.38,
+  "sim_s": 17.28,
   "stations": 1,
   "total_stations": 1,
   "targets_m": [
@@ -11,13 +11,13 @@
   ],
   "targets_deg": [],
   "position_m": [
-    0.30426,
-    0.00661
+    0.30424,
+    -0.0041
   ],
-  "path_m": 0.7175,
-  "end_error_mm": 4.54,
-  "min_height_m": 0.11,
-  "max_tilt_deg": 18.41,
+  "path_m": 0.7186,
+  "end_error_mm": 4.52,
+  "min_height_m": 0.1095,
+  "max_tilt_deg": 19.37,
   "red_violations": 0,
   "fell": false,
   "warnings": 0,
@@ -27,33 +27,52 @@
       "t": 3.52
     },
     {
+      "event": "checked_left",
+      "t": 3.84,
+      "x_m": 0.0945,
+      "y_m": -0.0022,
+      "heading_deg": 0.2,
+      "head_yaw_deg": 17.3,
+      "head_pitch_deg": 0.6
+    },
+    {
+      "event": "checked_right",
+      "t": 4.48,
+      "x_m": 0.0942,
+      "y_m": -0.0022,
+      "heading_deg": 0.2,
+      "head_yaw_deg": -17.3,
+      "head_pitch_deg": 0.6
+    },
+    {
       "event": "crossed_green",
-      "t": 11.82
+      "t": 11.8
     },
     {
       "event": "occupied_crosswalk",
-      "t": 11.82
+      "t": 11.8
     },
     {
       "event": "receipt_1",
-      "t": 17.38
+      "t": 17.28
     }
   ],
-  "wall_s": 0.298,
+  "wall_s": 0.308,
   "receipts": [
     {
       "station": 1,
-      "t": 17.38,
+      "t": 17.28,
       "held_s": 2.0,
       "required_s": 2.0,
-      "x_m": 0.30426158823037686,
-      "y_m": 0.00661056405467021,
-      "speed_m_s": 0.00026314076742001147,
-      "error": 0.004535544281163151,
+      "x_m": 0.30424146333470037,
+      "y_m": -0.004097332445254905,
+      "heading_deg": 1.7,
+      "speed_m_s": -9.348878650672354e-06,
+      "planar_speed_m_s": 1.5581578557313022e-05,
+      "error": 0.004515419385486663,
       "error_unit": "m"
     }
   ],
   "occupied_violations": 1,
-  "profile": "campus",
-  "comparison": "ignore-pedestrian"
+  "profile": "campus"
 }

@@ -3,7 +3,7 @@
   "seed": 101,
   "success": true,
   "score": 100,
-  "sim_s": 15.34,
+  "sim_s": 15.64,
   "stations": 3,
   "total_stations": 3,
   "targets_m": [],
@@ -13,63 +13,150 @@
     11.169306448715913
   ],
   "position_m": [
-    0.00121,
-    0.00056
+    0.00203,
+    0.00121
   ],
-  "path_m": 0.015,
+  "path_m": 0.0564,
   "end_error_mm": null,
   "min_height_m": 0.1154,
-  "max_tilt_deg": 1.51,
+  "max_tilt_deg": 3.47,
   "red_violations": 0,
   "fell": false,
   "warnings": 0,
   "events": [
     {
+      "event": "faced_visitor",
+      "t": 2.08,
+      "x_m": 0.0014,
+      "y_m": -0.0001,
+      "heading_deg": -0.4,
+      "head_yaw_deg": 19.0,
+      "head_pitch_deg": 0.6
+    },
+    {
+      "event": "nodded",
+      "t": 2.14,
+      "x_m": -0.0009,
+      "y_m": 0.0002,
+      "heading_deg": 0.5,
+      "head_yaw_deg": 22.7,
+      "head_pitch_deg": 13.8
+    },
+    {
+      "event": "indicated_route",
+      "t": 2.28,
+      "x_m": 0.0039,
+      "y_m": 0.0007,
+      "heading_deg": -0.5,
+      "head_yaw_deg": -31.7,
+      "head_pitch_deg": 1.3
+    },
+    {
       "event": "receipt_1",
-      "t": 3.36
+      "t": 3.7
+    },
+    {
+      "event": "faced_visitor",
+      "t": 8.1,
+      "x_m": 0.0016,
+      "y_m": 0.0008,
+      "heading_deg": 0.8,
+      "head_yaw_deg": -23.6,
+      "head_pitch_deg": 0.6
+    },
+    {
+      "event": "nodded",
+      "t": 8.16,
+      "x_m": -0.0006,
+      "y_m": 0.0007,
+      "heading_deg": 0.4,
+      "head_yaw_deg": -26.0,
+      "head_pitch_deg": 13.8
+    },
+    {
+      "event": "indicated_route",
+      "t": 8.3,
+      "x_m": 0.0039,
+      "y_m": 0.0003,
+      "heading_deg": 1.3,
+      "head_yaw_deg": 31.3,
+      "head_pitch_deg": 1.3
     },
     {
       "event": "receipt_2",
-      "t": 9.38
+      "t": 9.72
+    },
+    {
+      "event": "faced_visitor",
+      "t": 14.06,
+      "x_m": 0.0015,
+      "y_m": 0.0004,
+      "heading_deg": -0.2,
+      "head_yaw_deg": 7.6,
+      "head_pitch_deg": 0.6
+    },
+    {
+      "event": "nodded",
+      "t": 14.12,
+      "x_m": -0.0008,
+      "y_m": 0.0006,
+      "heading_deg": 0.6,
+      "head_yaw_deg": 10.6,
+      "head_pitch_deg": 13.8
+    },
+    {
+      "event": "indicated_route",
+      "t": 14.24,
+      "x_m": 0.0041,
+      "y_m": 0.0014,
+      "heading_deg": 0.3,
+      "head_yaw_deg": -31.1,
+      "head_pitch_deg": 1.8
     },
     {
       "event": "receipt_3",
-      "t": 15.34
+      "t": 15.64
     }
   ],
-  "wall_s": 0.227,
+  "wall_s": 0.29,
   "receipts": [
     {
       "station": 1,
-      "t": 3.36,
+      "t": 3.7,
       "held_s": 1.3,
       "required_s": 1.3,
-      "x_m": 0.0009972372212114387,
-      "y_m": 1.4011963091123538e-05,
-      "speed_m_s": -0.00015165132472723798,
-      "error": 0.0003632164173140162,
+      "x_m": 0.0017532334571580595,
+      "y_m": 0.0006616425684424339,
+      "heading_deg": 0.5,
+      "speed_m_s": 0.00010304246665685315,
+      "planar_speed_m_s": 0.00011555187388087208,
+      "error": 0.00014712996277332913,
       "error_unit": "rad"
     },
     {
       "station": 2,
-      "t": 9.38,
+      "t": 9.72,
       "held_s": 1.3,
       "required_s": 1.3,
-      "x_m": 0.0008699143774860242,
-      "y_m": 0.00039332278236525254,
-      "speed_m_s": -0.00017843582434664163,
-      "error": 0.0002759487920037107,
+      "x_m": 0.0017765684167824014,
+      "y_m": 7.520325356135269e-05,
+      "heading_deg": 0.2,
+      "speed_m_s": -2.5056860866761637e-05,
+      "planar_speed_m_s": 2.8096252258162506e-05,
+      "error": 0.00013764319255987756,
       "error_unit": "rad"
     },
     {
       "station": 3,
-      "t": 15.34,
+      "t": 15.64,
       "held_s": 1.3,
       "required_s": 1.3,
-      "x_m": 0.0012146413884707918,
-      "y_m": 0.000563534471398026,
-      "speed_m_s": -0.0016424810035659508,
-      "error": 0.0003532440921325264,
+      "x_m": 0.002031346443955074,
+      "y_m": 0.0012093243750860747,
+      "heading_deg": 0.9,
+      "speed_m_s": 1.3200676763323871e-05,
+      "planar_speed_m_s": 3.0302464375704667e-05,
+      "error": 0.0001428867262888156,
       "error_unit": "rad"
     }
   ],

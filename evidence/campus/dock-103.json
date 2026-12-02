@@ -3,19 +3,24 @@
   "seed": 103,
   "success": true,
   "score": 100,
-  "sim_s": 8.22,
+  "sim_s": 22.1,
   "stations": 1,
   "total_stations": 1,
   "targets_m": [
     0.2492446129431694
   ],
+  "parking_target_xy_m": [
+    0.2492446129431694,
+    0.21
+  ],
+  "parking_error_mm": 15.59,
   "targets_deg": [],
   "position_m": [
-    0.25607,
-    -0.00025
+    0.26171,
+    0.20064
   ],
-  "path_m": 0.5631,
-  "end_error_mm": 6.83,
+  "path_m": 2.026,
+  "end_error_mm": 12.47,
   "min_height_m": 0.1099,
   "max_tilt_deg": 18.6,
   "red_violations": 0,
@@ -23,21 +28,61 @@
   "warnings": 0,
   "events": [
     {
+      "event": "passed_marker",
+      "t": 7.62,
+      "x_m": 0.3943,
+      "y_m": -0.0067,
+      "heading_deg": 1.0,
+      "head_yaw_deg": -0.1,
+      "head_pitch_deg": 0.6
+    },
+    {
+      "event": "ready_to_reverse",
+      "t": 8.7,
+      "x_m": 0.4057,
+      "y_m": 0.0014,
+      "heading_deg": -0.7,
+      "head_yaw_deg": 0.0,
+      "head_pitch_deg": 0.6
+    },
+    {
+      "event": "aligned_with_bay",
+      "t": 12.06,
+      "x_m": 0.4281,
+      "y_m": 0.0131,
+      "heading_deg": -28.9,
+      "head_yaw_deg": -0.1,
+      "head_pitch_deg": 0.5
+    },
+    {
+      "event": "reversed_across_curb",
+      "t": 14.72,
+      "x_m": 0.3537,
+      "y_m": 0.1097,
+      "heading_deg": -42.9,
+      "head_yaw_deg": -0.1,
+      "head_pitch_deg": 0.4,
+      "backward_entry_m": 0.0499
+    },
+    {
       "event": "receipt_1",
-      "t": 8.22
+      "t": 22.1
     }
   ],
-  "wall_s": 0.162,
+  "wall_s": 19.153,
   "receipts": [
     {
       "station": 1,
-      "t": 8.22,
+      "t": 22.1,
       "held_s": 2.5,
       "required_s": 2.5,
-      "x_m": 0.25607247569825553,
-      "y_m": -0.0002512689796173236,
-      "speed_m_s": 0.0002047312430311643,
-      "error": 0.006827862755086123,
+      "x_m": 0.26171049424213555,
+      "y_m": 0.20064110675072763,
+      "heading_deg": -38.9,
+      "speed_m_s": -7.812800764978034e-05,
+      "planar_speed_m_s": 0.00013547999254506554,
+      "foot_edge_clearance_mm": 19.6,
+      "error": 0.015588042834531522,
       "error_unit": "m"
     }
   ],

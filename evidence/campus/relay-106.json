@@ -3,7 +3,7 @@
   "seed": 106,
   "success": true,
   "score": 100,
-  "sim_s": 15.24,
+  "sim_s": 18.08,
   "stations": 3,
   "total_stations": 3,
   "targets_m": [
@@ -13,13 +13,13 @@
   ],
   "targets_deg": [],
   "position_m": [
-    0.36898,
-    0.0026
+    0.37795,
+    0.00095
   ],
-  "path_m": 0.9357,
-  "end_error_mm": 3.2,
-  "min_height_m": 0.1099,
-  "max_tilt_deg": 17.12,
+  "path_m": 1.1433,
+  "end_error_mm": 12.17,
+  "min_height_m": 0.1098,
+  "max_tilt_deg": 17.34,
   "red_violations": 0,
   "fell": false,
   "warnings": 0,
@@ -33,11 +33,20 @@
       "t": 10.54
     },
     {
+      "event": "entered_turn_bay",
+      "t": 13.7,
+      "x_m": 0.3566,
+      "y_m": 0.0025,
+      "heading_deg": 7.8,
+      "head_yaw_deg": -0.0,
+      "head_pitch_deg": 0.6
+    },
+    {
       "event": "receipt_3",
-      "t": 15.24
+      "t": 18.08
     }
   ],
-  "wall_s": 0.266,
+  "wall_s": 0.401,
   "receipts": [
     {
       "station": 1,
@@ -46,7 +55,9 @@
       "required_s": 1.4,
       "x_m": 0.11323269420673528,
       "y_m": -0.0011489595754001392,
+      "heading_deg": -1.9,
       "speed_m_s": -9.618821204135375e-05,
+      "planar_speed_m_s": 9.701478345276598e-05,
       "error": 0.0017227984375547678,
       "error_unit": "m"
     },
@@ -57,19 +68,23 @@
       "required_s": 2.6,
       "x_m": 0.25312636022796015,
       "y_m": -0.0033801734501516917,
+      "heading_deg": 2.0,
       "speed_m_s": -0.00013456742258499688,
+      "planar_speed_m_s": 0.00013607603583498,
       "error": 0.0045996339728482105,
       "error_unit": "m"
     },
     {
       "station": 3,
-      "t": 15.24,
+      "t": 18.080000000000002,
       "held_s": 1.8,
       "required_s": 1.8,
-      "x_m": 0.3689767721497179,
-      "y_m": 0.0026022665743396095,
-      "speed_m_s": 7.929587553329176e-05,
-      "error": 0.0032039646525157117,
+      "x_m": 0.3779456604587297,
+      "y_m": 0.0009508500176717684,
+      "heading_deg": 30.1,
+      "speed_m_s": 3.619523558429094e-05,
+      "planar_speed_m_s": 0.00010409510514611183,
+      "error": 0.01217285296152748,
       "error_unit": "m"
     }
   ],
