@@ -80,7 +80,7 @@ python evaluate.py run --task welcome --policy qtable --table runs/q/table.json 
 | [model/](model/) 和 [model/assets/](model/assets/) | 本地运行使用 `scene_local.xml` 和 `robot_local.xml`；`assets/` 保存 STL 网格。原始 XML、来源说明和许可供对照。 |
 | [docs/](docs/) | [教师课程计划](docs/COURSE.md)、[基础练习任务卡](docs/TASKS.md)和[本地实验结果](docs/RESULTS.md)。校园版验收条件另见 [Instruction.md](Instruction.md)。 |
 | [examples/](examples/) | 可直接观看的录像与同局记录。[campus/](examples/campus/) 是校园任务，[reference/](examples/reference/) 是基础规则策略，[hurry/](examples/hurry/) 是闯红灯的失败对照。 |
-| [evidence/](evidence/) | 已发布的批量实验数据。[reference/](evidence/reference/) 与 [hurry/](evidence/hurry/) 保存基线和赶时间对照；[search/](evidence/search/) 与 [tuned/](evidence/tuned/) 保存停车参数搜索和留出评测；[q-training/](evidence/q-training/) 与 [q-test/](evidence/q-test/) 保存训练记录、Q 表和冻结评测。 |
+| [evidence/](evidence/) | 已发布的批量实验数据。[campus/](evidence/campus/) 保存校园任务种子 101～109 的验收记录，种子 100 的记录与录像一同放在示例目录。[reference/](evidence/reference/) 与 [hurry/](evidence/hurry/) 保存基线和赶时间对照；[search/](evidence/search/) 与 [tuned/](evidence/tuned/) 保存停车参数搜索和留出评测；[q-training/](evidence/q-training/) 与 [q-test/](evidence/q-test/) 保存训练记录、Q 表和冻结评测。 |
 | [tests/](tests/) | 用脚底接触与离地高度检查步态。在根目录执行 `python -m unittest discover -s tests`。 |
 | `runs/` | 本机每次实验的输出目录，运行命令时自动创建。每个方案使用不同子目录，方便比较。 |
 

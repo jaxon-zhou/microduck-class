@@ -2,3 +2,6 @@
 __pycache__/
 runs/
 *.partial.mp4
+.pytest_cache/
+.DS_Store
+Thumbs.db
