@@ -1,5 +1,7 @@
 # MicroDuck 校园仿真上机课
 
+课程下载：[GitCode 国内入口](https://gitcode.com/jaxon_z/microduck-class) · [GitHub](https://github.com/jaxon-zhou/microduck-class)。两个入口任选其一。首次运行请看下方上机指南。
+
 [课堂 PPT（19 页）](docs/slides/MicroDuck_校园仿真上机课.pptx) · [综合任务录像](examples/navigation/README.md)
 
 [新生从零上机指南](Instruction.md) · [仓库地图与学生接口](STRUCTURE.md) · [校园场景完整演示与验收记录](examples/campus/README.md)

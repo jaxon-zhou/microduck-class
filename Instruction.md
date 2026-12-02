@@ -4,13 +4,17 @@
 
 课堂上跟做迎新指路时，打开[课堂 PPT](docs/slides/MicroDuck_校园仿真上机课.pptx)，使用 `--task welcome --seed 100`。本文另外演示停靠和路口礼让。收到课程 ZIP 的同学请先完整解压，进入能看到 `campus.py` 的项目目录，从创建虚拟环境开始。
 
+## 获取课程文件
+
+以下 Windows 和 macOS 命令默认从 [GitCode 国内入口](https://gitcode.com/jaxon_z/microduck-class) 下载。也可以使用 [GitHub](https://github.com/jaxon-zhou/microduck-class)，把下方克隆命令换成 `git clone https://github.com/jaxon-zhou/microduck-class.git`。只需下载一次。
+
 ## macOS 从零启动
 
 1. 打开「终端」，运行 `git --version`。如果系统提示安装命令行开发工具，完成安装。安装 [Python 3.12 的 macOS 安装包](https://www.python.org/downloads/release/python-31210/)，重新打开终端，运行 `python3.12 --version`。
 2. 复制下面的命令。前三行克隆仓库、进入项目、创建独立环境。已有仓库的同学从项目目录开始。
 
 ```bash
-git clone https://github.com/jaxon-zhou/microduck-class.git
+git clone https://gitcode.com/jaxon_z/microduck-class.git
 cd microduck-class
 python3.12 -m venv .venv
 ./.venv/bin/python -m pip install -r requirements-video.txt
@@ -22,7 +26,7 @@ python3.12 -m venv .venv
 
 ## 1. 安装 Git 和 Python
 
-1. 从 [Git for Windows](https://git-scm.com/install/windows) 下载安装程序，按默认选项完成安装。Git 用于从 GitHub 复制和更新课程文件。
+1. 从 [Git for Windows](https://git-scm.com/install/windows) 下载安装程序，按默认选项完成安装。Git 用于复制和更新课程文件。
 2. 安装 64 位 Python 3.12。已有 3.12 的同学可直接检查版本。新安装可从 [Python 3.12.10 下载页](https://www.python.org/downloads/release/python-31210/) 的 Files 中选择 **Windows installer (64-bit)**，保留 Python Launcher，并勾选添加到 PATH。
 3. 从开始菜单打开一个新的 **PowerShell** 窗口。下面的代码块可以逐行复制，每行按一次回车。不要复制窗口提示符 `PS C:\...>`。
 
@@ -35,20 +39,20 @@ py -3.12 --version
 
 有些电脑用 Anaconda 安装 Python，`py -3.12` 可能提示找不到版本。在对应的 Anaconda Prompt 中运行 `python --version`；若显示 3.12.x，第 3 步第一行可改用 `python -m venv .venv`。其余命令仍指向同一套课程环境。
 
-## 2. 从 GitHub 拉取课程仓库
+## 2. 下载课程仓库
 
-下面把仓库放在你的 Windows 用户目录。公开仓库可以直接下载，无需注册 GitHub 账号。
+下面把仓库放在你的 Windows 用户目录。公开仓库可以直接下载，无需登录。
 
 ```powershell
 cd $HOME
-git clone https://github.com/jaxon-zhou/microduck-class.git
+git clone https://gitcode.com/jaxon_z/microduck-class.git
 cd microduck-class
 dir campus.py
 ```
 
 看到 `campus.py` 表示位置正确。以后每次重新打开 PowerShell，先输入 `cd "$HOME\microduck-class"`。如果机器上已经克隆过仓库，在项目目录运行 `git status`；工作区干净时用 `git pull --ff-only` 更新。已有作业改动的同学先保存自己的版本。
 
-网络无法完成 clone 时，可在仓库网页选择 **Code → Download ZIP**，解压后打开能看到 `campus.py` 的目录，在资源管理器地址栏输入 `powershell` 并按回车，从下一步继续。
+网络无法完成 clone 时，可从仓库网页下载 ZIP，或向助教领取课程压缩包，解压后打开能看到 `campus.py` 的目录，在资源管理器地址栏输入 `powershell` 并按回车，从下一步继续。
 
 ## 3. 创建课程环境
 
